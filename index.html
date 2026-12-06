@@ -5,182 +5,250 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Naše knihovna</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap">
 <style>
 :root{
-  --paper:#f4f6f2; --surface:#fff; --ink:#1b231f; --muted:#5a675f; --line:#d8ded7;
-  --accent:#1f5c46; --accent-ink:#fff; --accent-soft:#e3eee8; --flag:#b3412c; --star:#b8861b;
-  --shadow:0 1px 2px rgba(20,35,28,.08),0 6px 18px rgba(20,35,28,.08);
-  --f-display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
-  --f-body:"Instrument Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
-  --f-cover:"Fraunces",Georgia,"Times New Roman",serif;
+  --bg:#eef7ff; --surface:#ffffff; --ink:#1f2a44; --muted:#5d6b86; --line:#d9e6f5;
+  --coral:#ff6b4a; --sun:#ffd43b; --sky:#4dabf7; --mint:#38d9a9; --grape:#9775fa; --pink:#ff8fab;
+  --accent:var(--coral); --accent-ink:#fff;
+  --shadow:0 2px 4px rgba(31,42,68,.06),0 10px 24px rgba(31,42,68,.10);
+  --f-display:"Baloo 2","Trebuchet MS",ui-rounded,system-ui,sans-serif;
+  --f-body:"Nunito",ui-rounded,system-ui,-apple-system,"Segoe UI",sans-serif;
   color-scheme:light;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --paper:#111613; --surface:#19201c; --ink:#e4ebe6; --muted:#97a59c; --line:#2a332e;
-  --accent:#74c7a2; --accent-ink:#0d1a14; --accent-soft:#1d2d25; --flag:#ec8a72; --star:#e2b44a;
-  --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.3); color-scheme:dark}}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
+html,body{height:100%}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.45;display:flex;flex-direction:column;height:100dvh;overflow:hidden}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-header.top{padding-block:calc(22px + env(safe-area-inset-top,0px)) 6px}
-.brand{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.brand h1{font-family:var(--f-display);font-weight:700;font-size:clamp(26px,4vw,36px);letter-spacing:-.02em;margin:0;line-height:1.05}
-.count{color:var(--muted);font-variant-numeric:tabular-nums;margin-top:4px}
-.btn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:8px 14px;font-weight:500;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
-.btn:hover{border-color:var(--muted)}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.gut{padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px))}
+
+/* header */
+header.top{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;padding-top:calc(10px + env(safe-area-inset-top,0px));padding-bottom:6px}
+.logo{display:flex;align-items:center;gap:10px;min-width:0}
+.logo svg{flex:0 0 auto}
+h1{font-family:var(--f-display);font-weight:800;font-size:clamp(24px,5vw,32px);line-height:1;margin:0;letter-spacing:-.01em}
+.count{color:var(--muted);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;margin-top:2px}
+.grow{flex:1}
+.tabs{display:inline-flex;background:var(--surface);border-radius:999px;padding:4px;box-shadow:var(--shadow);gap:2px}
+.tab{border:0;background:transparent;border-radius:999px;padding:7px 16px;font-weight:800;color:var(--muted)}
+.tab[aria-pressed="true"]{background:var(--sun);color:#3a2f00}
+.btn{border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:7px 14px;font-weight:700;display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink)}
+.btn:hover{border-color:var(--sky)}
 .btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .btn.ghost{background:transparent;border-color:transparent;color:var(--muted)}
 .btn[disabled]{opacity:.5;cursor:default}
-.bar{position:sticky;top:0;z-index:5;background:var(--paper);padding-block:12px 10px;border-bottom:1px solid var(--line)}
-.search input{width:100%;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:11px 14px;font-size:16px}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
-.filters select{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:6px 8px;font-size:14px;max-width:100%}
+
+/* filter bar */
+.bar{padding-bottom:10px}
+.search input{width:100%;border:2px solid var(--line);background:var(--surface);border-radius:14px;padding:10px 16px;font-size:16px;box-shadow:0 2px 0 rgba(31,42,68,.04)}
+.search input:focus{border-color:var(--sky);outline:none}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.filters select{border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:5px 8px;font-size:14px;font-weight:600;max-width:100%}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
-.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;font-size:14px}
-.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-@media (max-width:640px){
-  .filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px));padding-bottom:2px}
+.chip{border:2px solid var(--line);background:var(--surface);border-radius:999px;padding:3px 12px;font-size:14px;font-weight:700}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+@media (max-width:700px){
+  .filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*max(14px,env(safe-area-inset-left,0px)));padding-inline:max(14px,env(safe-area-inset-left,0px));padding-bottom:2px}
   .filters::-webkit-scrollbar{display:none}
   .filters .chips{flex-wrap:nowrap}
   .filters>*{flex:0 0 auto}
   .chip{white-space:nowrap}
 }
-main{padding-block:18px 60px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:22px 18px}
-@media (max-width:640px){.grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:18px 12px}}
-.card{display:flex;flex-direction:column;gap:8px;min-width:0}
-.card .open{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:8px;border-radius:6px}
-.card .open:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.meta-t{font-weight:600;font-size:14px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.meta-a{color:var(--muted);font-size:13px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+main{flex:1;min-height:0;position:relative}
+
+/* ===== wall ===== */
+#viewWall{position:absolute;inset:0}
+.stage{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab;
+  background:radial-gradient(1200px 500px at 50% -10%,#fff 0,transparent 60%),linear-gradient(#dff0ff,#f4faff 60%,#fdf6e3 100%)}
+.stage.grab{cursor:grabbing}
+.wall{position:absolute;left:0;top:0;transform-origin:0 0;display:flex;align-items:flex-start;gap:44px;padding:70px 56px 60px;width:max-content}
+.wall.anim{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.case{background:#fff;border-radius:14px 14px 6px 6px;box-shadow:0 0 0 7px #fff,0 18px 30px rgba(31,42,68,.16);position:relative;padding:12px 10px 0;width:var(--cw)}
+.case-label{position:absolute;left:50%;top:-48px;transform:translateX(-50%);border:0;background:var(--sky);color:#fff;border-radius:999px;padding:3px 18px;font-family:var(--f-display);font-weight:800;font-size:20px;box-shadow:var(--shadow);white-space:nowrap}
+.case:nth-child(3n+2) .case-label{background:var(--pink)}
+.case:nth-child(3n+3) .case-label{background:var(--mint);color:#08392c}
+.shelf{position:relative;background:#f1f3fb;border-radius:4px 4px 0 0;margin-bottom:0;padding-left:22px}
+.shelf::after{content:"";position:absolute;left:-10px;right:-10px;bottom:-12px;height:12px;background:#fff;border-radius:0 0 3px 3px;box-shadow:0 4px 5px rgba(31,42,68,.12);z-index:1}
+.shelf{margin-bottom:24px}
+.shelf-no{position:absolute;left:0;top:0;bottom:0;width:22px;border:0;background:transparent;color:#a8b4cf;font-family:var(--f-display);font-weight:800;font-size:15px;display:grid;place-items:center}
+.books{height:216px;display:flex;align-items:flex-end;gap:2px;padding:0 8px 0 4px}
+.spine{flex:0 0 auto;width:var(--w);height:var(--h);margin:0;padding:0;border:0;position:relative;display:flex;align-items:center;justify-content:center;gap:2px;
+  background:var(--bg-s);color:#1d2a3a;border-radius:4px 4px 1px 1px;overflow:hidden;
+  box-shadow:inset 3px 0 0 rgba(255,255,255,.45),inset -2px 0 0 rgba(0,0,0,.09);transition:opacity .2s,filter .2s,transform .15s}
+.spine::before{content:"";position:absolute;left:0;right:0;top:7px;height:3px;background:rgba(255,255,255,.55)}
+.spine::after{content:"";position:absolute;left:0;right:0;bottom:7px;height:3px;background:rgba(255,255,255,.55)}
+.spine:hover{transform:translateY(-6px)}
+.st,.sa{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-height:calc(var(--h) - 34px);line-height:1.1}
+.st{font-size:11px;font-weight:800}
+.sa{font-size:9px;font-weight:600;opacity:.75;display:none}
+.z-close .sa.ok{display:block}
+.z-far .st,.z-far .sa{display:none}
+.tick{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:13px;height:13px;border-radius:50%;background:#1fa971;color:#fff;font-size:9px;line-height:13px;text-align:center;font-weight:800}
+.z-far .tick{display:none}
+.spine.dim{opacity:.16;filter:grayscale(.9)}
+.spine.hl{z-index:3;transform:translateY(-14px) scale(1.08);box-shadow:0 0 0 3px #fff,0 0 0 6px var(--coral),0 10px 18px rgba(0,0,0,.25);animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 3px #fff,0 0 0 9px rgba(255,107,74,.55),0 10px 18px rgba(0,0,0,.25)}}
+.legend{position:absolute;left:12px;right:132px;top:10px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;z-index:4;padding:2px}
+.legend::-webkit-scrollbar{display:none}
+.lg{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;border:0;background:rgba(255,255,255,.9);border-radius:999px;padding:3px 11px 3px 6px;font-weight:700;font-size:13px;box-shadow:0 1px 3px rgba(31,42,68,.12)}
+.lg i{width:14px;height:14px;border-radius:50%;background:var(--c);display:block}
+.lg[aria-pressed="true"]{outline:3px solid var(--ink)}
+.ctrl{position:absolute;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:8px;z-index:5}
+.ctrl button{width:44px;height:44px;border-radius:50%;border:0;background:#fff;box-shadow:var(--shadow);font-size:22px;font-weight:800;color:var(--ink);display:grid;place-items:center}
+.ctrl .fit{font-size:18px}
+.hint{position:absolute;left:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.92);border-radius:12px;padding:6px 12px;font-size:13px;font-weight:600;color:var(--muted);box-shadow:var(--shadow);z-index:4;max-width:calc(100% - 90px)}
+
+/* ===== covers grid ===== */
+#viewGrid{position:absolute;inset:0;overflow-y:auto;padding-top:8px;padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:22px 16px;max-width:1180px;margin:0 auto}
+@media (max-width:600px){.grid{grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:18px 12px}}
+.card{display:flex;flex-direction:column;gap:6px;min-width:0}
+.card .open{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:6px;border-radius:12px}
+.card .open:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.meta-t{font-weight:800;font-size:14px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta-a{color:var(--muted);font-size:13px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-height:20px}
-.pill{font-size:11.5px;font-weight:600;border-radius:999px;padding:1px 8px;border:1px solid var(--line);color:var(--muted)}
-.pill.read{background:var(--accent-soft);border-color:transparent;color:var(--accent)}
-.pill.reading{border-color:var(--accent);color:var(--accent)}
-.stars{color:var(--star);font-size:13px;letter-spacing:1px}
-.cover{aspect-ratio:2/3;max-width:100%;border-radius:3px 6px 6px 3px;position:relative;overflow:hidden;box-shadow:var(--shadow);color:#f7f3ea;background:var(--c,#2f4858)}
-.cover::before{content:"";position:absolute;inset:0 auto 0 0;width:9px;background:linear-gradient(90deg,rgba(0,0,0,.28),rgba(255,255,255,.08) 60%,rgba(0,0,0,.12));z-index:2}
-.cover::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 2px,transparent 2px 4px)}
-.cover .ct{position:absolute;inset:14% 10% auto 16%;font-family:var(--f-cover);font-weight:600;font-size:clamp(13px,1.15vw + 6px,17px);line-height:1.15;text-wrap:balance;overflow-wrap:anywhere}
-.cover .ca{position:absolute;inset:auto 10% 9% 16%;font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
-.cover .rule{position:absolute;left:16%;right:10%;top:9%;height:1px;background:currentColor;opacity:.4}
+.pill{font-size:12px;font-weight:800;border-radius:999px;padding:1px 9px;background:#eef2fa;color:var(--muted)}
+.pill.read{background:#d3f9e8;color:#0b7a4d}
+.pill.reading{background:#d0ebff;color:#1864ab}
+.pill.check{background:#fff3bf;color:#8a6500}
+.stars{color:#f59f00;font-size:13px;letter-spacing:1px}
+.cover{aspect-ratio:2/3;max-width:100%;border-radius:4px 10px 10px 4px;position:relative;overflow:hidden;box-shadow:var(--shadow);background:var(--bg-s,#cfe3ff);color:#1d2a3a}
+.cover::before{content:"";position:absolute;inset:0 auto 0 0;width:8px;background:linear-gradient(90deg,rgba(0,0,0,.14),rgba(255,255,255,.3));z-index:2}
+.cover .ct{position:absolute;inset:12% 9% auto 17%;font-family:var(--f-display);font-weight:800;font-size:clamp(14px,1.2vw + 7px,19px);line-height:1.1;text-wrap:balance;overflow-wrap:anywhere}
+.cover .ca{position:absolute;inset:auto 9% 8% 17%;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
 .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
-.empty{border:1px dashed var(--line);border-radius:12px;padding:36px 20px;text-align:center;color:var(--muted)}
-.empty h2{font-family:var(--f-display);color:var(--ink);font-size:20px;margin:0 0 6px}
-.scrim{position:fixed;inset:0;background:rgba(10,16,13,.45);z-index:20;display:flex;justify-content:flex-end}
-.sheet{background:var(--paper);width:min(620px,100%);height:100%;overflow-y:auto;padding:calc(env(safe-area-inset-top,0px) + 18px) max(20px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 40px) 20px;box-shadow:var(--shadow)}
-.sheet-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px}
-.detail{display:grid;grid-template-columns:150px 1fr;gap:20px}
-@media (max-width:520px){.detail{grid-template-columns:110px 1fr;gap:14px}}
-.detail h2,.sheet h2{font-family:var(--f-display);font-size:24px;line-height:1.15;margin:0 0 4px;text-wrap:balance}
-.au{color:var(--muted);margin:0 0 10px}
+.empty{border:3px dashed var(--line);border-radius:18px;padding:36px 20px;text-align:center;color:var(--muted);max-width:620px;margin:20px auto;background:rgba(255,255,255,.6)}
+.empty h2{font-family:var(--f-display);color:var(--ink);font-size:22px;margin:0 0 6px}
+
+/* ===== sheet ===== */
+.scrim{position:fixed;inset:0;background:rgba(31,42,68,.4);z-index:20;display:flex;justify-content:flex-end}
+.sheet{background:var(--bg);width:min(620px,100%);height:100%;overflow-y:auto;padding:calc(env(safe-area-inset-top,0px) + 16px) max(18px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 40px) 18px;box-shadow:var(--shadow)}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.detail{display:grid;grid-template-columns:150px 1fr;gap:18px}
+@media (max-width:520px){.detail{grid-template-columns:108px 1fr;gap:14px}}
+.sheet h2{font-family:var(--f-display);font-weight:800;font-size:26px;line-height:1.1;margin:0 0 4px;text-wrap:balance}
+.au{color:var(--muted);margin:0 0 10px;font-weight:600}
 .facts{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:14px;margin:0}
-.facts dt{color:var(--muted)}
-.facts dd{margin:0;font-variant-numeric:tabular-nums;min-width:0;overflow-wrap:anywhere}
-.section{margin-top:22px}
-.section h3{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 8px;font-weight:600}
+.facts dt{color:var(--muted);font-weight:600}
+.facts dd{margin:0;font-weight:700;min-width:0;overflow-wrap:anywhere}
+.section{margin-top:20px}
+.section h3{font-family:var(--f-display);font-size:15px;color:var(--muted);margin:0 0 8px;font-weight:700}
 .desc{margin:0;max-width:62ch}
 .mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:12px}
 .mini .meta-t{font-size:12.5px}
-.links{display:flex;gap:14px;flex-wrap:wrap}
-.links a{color:var(--accent);font-weight:500}
+.links{display:flex;gap:8px;flex-wrap:wrap}
+.links a{color:#1864ab;font-weight:800;background:#d0ebff;border-radius:999px;padding:4px 14px;text-decoration:none}
 .note{font-size:13px;color:var(--muted)}
-.copybox{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:10px}
-.copybox p{margin:0 0 8px}
-.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;word-break:break-all;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;word-break:break-all;background:#fff;border:2px solid var(--line);border-radius:10px;padding:8px}
+.where{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff;border-radius:14px;padding:10px 12px;box-shadow:var(--shadow)}
 form.edit{display:grid;gap:12px}
 .f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media (max-width:480px){.f2{grid-template-columns:1fr}}
-label.fld{display:grid;gap:4px;font-size:13px;color:var(--muted);min-width:0}
-label.fld input,label.fld textarea,label.fld select{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:9px 11px;font-size:15px;width:100%}
+label.fld{display:grid;gap:4px;font-size:13px;color:var(--muted);min-width:0;font-weight:700}
+label.fld input,label.fld textarea,label.fld select{border:2px solid var(--line);background:#fff;border-radius:10px;padding:8px 10px;font-size:15px;width:100%}
 textarea{min-height:90px;resize:vertical}
-.drop{border:1px dashed var(--muted);border-radius:12px;padding:18px;display:grid;gap:10px}
-.inline{display:flex;gap:8px}
-.inline input{flex:1;min-width:0;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:9px 11px;font-size:15px}
+.drop{border:3px dashed var(--line);border-radius:14px;padding:14px;display:grid;gap:10px;background:rgba(255,255,255,.6)}
+.inline{display:flex;gap:8px;flex-wrap:wrap}
+.drop input{border:2px solid var(--line);background:#fff;border-radius:10px;padding:8px 10px;font-size:15px;min-width:0}
 .status{font-size:14px;color:var(--muted);min-height:20px}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 20px);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:10px;z-index:40;max-width:calc(100% - 32px);box-shadow:var(--shadow)}
+.enr{display:grid;gap:8px;margin-top:12px}
+.er{display:grid;grid-template-columns:auto 44px 1fr;gap:10px;align-items:center;background:#fff;border-radius:12px;padding:8px 10px}
+.er img{width:44px;height:62px;object-fit:cover;border-radius:4px;background:#eef2fa}
+.er .ph{width:44px;height:62px;border-radius:4px;background:#eef2fa}
+.er small{display:block;color:var(--muted)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 20px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;z-index:40;max-width:calc(100% - 32px);box-shadow:var(--shadow);font-weight:700}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-video#cam{width:100%;border-radius:10px;background:#000}
-@media (prefers-reduced-motion:no-preference){.sheet{animation:slide .22s ease-out}@keyframes slide{from{transform:translateX(24px);opacity:.6}}}
+video#cam{width:100%;border-radius:12px;background:#000}
+@media (prefers-reduced-motion:reduce){.wall.anim{transition:none}.spine.hl{animation:none}.spine{transition:none}}
 </style>
 </head>
 <body>
-<header class="top wrap">
-  <div class="brand">
-    <div>
-      <h1 id="title">Naše knihovna</h1>
-      <div class="count" id="count">Načítám katalog…</div>
-    </div>
-    <div><button class="btn primary" id="btnAdd" hidden>+ Přidat knihu</button></div>
+<header class="top gut">
+  <div class="logo">
+    <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="12" width="7" height="24" rx="2" fill="#ff6b4a"/><rect x="11" y="6" width="7" height="30" rx="2" fill="#ffd43b"/><rect x="19" y="10" width="7" height="26" rx="2" fill="#38d9a9"/><rect x="27" y="4" width="7" height="32" rx="2" fill="#4dabf7" transform="rotate(8 30 36)"/><rect x="1" y="36" width="38" height="3" rx="1.5" fill="#1f2a44"/></svg>
+    <div><h1 id="title">Naše knihovna</h1><div class="count" id="count">Načítám…</div></div>
   </div>
+  <div class="grow"></div>
+  <div class="tabs" role="group" aria-label="Zobrazení">
+    <button class="tab" id="tabWall" type="button" aria-pressed="true">Regál</button>
+    <button class="tab" id="tabGrid" type="button" aria-pressed="false">Obálky</button>
+  </div>
+  <button class="btn" id="btnEnrich" type="button" hidden>Dohledat obálky</button>
+  <button class="btn primary" id="btnAdd" type="button" hidden>+ Přidat knihu</button>
 </header>
 
-<div class="bar">
-  <div class="wrap">
-    <div class="search">
-      <label class="sr" for="q">Hledat</label>
-      <input id="q" type="search" placeholder="Název, autor, žánr, kus popisu…" autocomplete="off">
-    </div>
-    <div class="filters">
-      <div class="chips" id="statusChips" role="group" aria-label="Stav"></div>
-      <label class="sr" for="fGenre">Žánr</label><select id="fGenre"></select>
-      <label class="sr" for="fLang">Jazyk</label><select id="fLang"></select>
-      <label class="sr" for="fLen">Délka</label>
-      <select id="fLen">
-        <option value="">Jakákoli délka</option>
-        <option value="s">Krátké (do 200 s.)</option>
-        <option value="m">Střední (200–400 s.)</option>
-        <option value="l">Dlouhé (nad 400 s.)</option>
-      </select>
-      <label class="sr" for="fCase">Regál</label><select id="fCase"></select>
-      <label class="sr" for="fSort">Řazení</label>
-      <select id="fSort">
-        <option value="title">Řadit: název</option>
-        <option value="author">Řadit: autor</option>
-        <option value="rating">Řadit: hodnocení</option>
-        <option value="added">Řadit: naposledy přidané</option>
-        <option value="year">Řadit: rok vydání</option>
-      </select>
-    </div>
+<div class="bar gut">
+  <div class="search">
+    <label class="sr" for="q">Hledat</label>
+    <input id="q" type="search" placeholder="Hledat knihu, autora nebo žánr. Enter ji ukáže v regálu." autocomplete="off">
+  </div>
+  <div class="filters">
+    <div class="chips" id="statusChips" role="group" aria-label="Stav"></div>
+    <label class="sr" for="fGenre">Žánr</label><select id="fGenre"></select>
+    <label class="sr" for="fLang">Jazyk</label><select id="fLang"></select>
+    <label class="sr" for="fLen">Délka</label>
+    <select id="fLen">
+      <option value="">Jakákoli délka</option>
+      <option value="s">Krátké (do 200 s.)</option>
+      <option value="m">Střední (200–400 s.)</option>
+      <option value="l">Dlouhé (nad 400 s.)</option>
+    </select>
+    <label class="sr" for="fSort">Řazení</label>
+    <select id="fSort">
+      <option value="title">Řadit: název</option>
+      <option value="author">Řadit: autor</option>
+      <option value="rating">Řadit: hodnocení</option>
+      <option value="added">Řadit: nejnovější</option>
+      <option value="year">Řadit: rok vydání</option>
+    </select>
   </div>
 </div>
 
-<main class="wrap">
-  <div id="grid" class="grid"></div>
-  <div id="empty" class="empty" hidden></div>
+<main>
+  <section id="viewWall" aria-label="Regál s knihami">
+    <div class="stage" id="stage">
+      <div class="wall" id="wall"></div>
+      <div class="legend" id="legend" aria-label="Barvy podle žánru"></div>
+      <div class="ctrl">
+        <button type="button" id="zIn" aria-label="Přiblížit">+</button>
+        <button type="button" id="zOut" aria-label="Oddálit">−</button>
+        <button type="button" id="zFit" class="fit" aria-label="Celá knihovna">⤢</button>
+      </div>
+      <div class="hint" id="hint">Táhněte pro posun, kolečkem nebo dvěma prsty přibližte. Klepnutím na hřbet otevřete knihu.</div>
+    </div>
+  </section>
+  <section id="viewGrid" class="gut" hidden aria-label="Obálky">
+    <div id="grid" class="grid"></div>
+    <div id="empty" class="empty" hidden></div>
+  </section>
 </main>
 <div id="toast" class="toast" role="status" hidden></div>
 
 <script>
 "use strict";
 /* ============ NASTAVENÍ ============
-   csv:        odkud se čtou knihy. Zpočátku soubor books.csv ve stejné složce.
-               Po přechodu na Google Tabulku sem vložte odkaz „Publikovat na webu → CSV“.
-   ownerEmail: e-mail, na který přijdou žádosti o půjčení (nechte prázdné, pokud nechcete).
-   ownerName:  jak se majitelé podepisují v textu žádosti.
-   sheetUrl:   odkaz na Google Tabulku (zobrazí se v režimu správy).
+   csv:      odkud se čtou knihy (books.csv, nebo odkaz „Publikovat na webu → CSV“ z Google Tabulky).
+   sheetUrl: odkaz na Google Tabulku (zobrazí se v režimu správy, ?sprava na konci adresy).
+   layout:   pořadí a názvy regálů zleva doprava, např. [{id:"A",name:"Obývák vlevo"},{id:"B",name:"Obývák vpravo"}].
+             Když je null, regály se vezmou z tabulky podle písmen ve sloupci „case“.
+   rows:     nejméně kolik polic má mít každý regál (0 = podle nejvyšší police v tabulce).
    ================================== */
-const CONFIG = {
-  title: "Naše knihovna",
-  csv: "books.csv",
-  ownerEmail: "",
-  sheetUrl: ""
-};
+const CONFIG = { title:"Naše knihovna", csv:"books.csv", sheetUrl:"", layout:null, rows:0 };
 
 const STATUS = [["unknown","Neznámý"],["unread","Nepřečteno"],["reading","Čtu"],["read","Přečteno"],["abandoned","Odloženo"]];
 const STATUS_LABEL = Object.fromEntries(STATUS);
 const STATUS_ALIAS = {"neznámý":"unknown","neznamy":"unknown","nepřečteno":"unread","neprecteno":"unread","čtu":"reading","ctu":"reading","přečteno":"read","precteno":"read","odloženo":"abandoned","odlozeno":"abandoned"};
-const COLS = ["id","title","author","originalTitle","year","language","genres","pages","publisher","isbn","description","status","rating","case","shelf","coverUrl","work","addedAt","link","check"];
-const CLOTH = ["#2f4858","#5b3a29","#1f5c46","#6b2d3c","#3d3b6b","#7a5c1e","#2e5e6e","#4a4a48","#8a3b2a","#355c3a","#5a2f55","#24425e"];
+const COLS = ["id","title","author","originalTitle","year","language","genres","pages","publisher","isbn","description","status","rating","case","shelf","coverUrl","work","addedAt","link","check","pos"];
 
-const S = {books:[], byId:new Map(), loaded:false, admin:new URLSearchParams(location.search).has("sprava"), openId:null,
-  f:{q:"",status:"all",genre:"",lang:"",len:"",kase:"",sort:"title"}};
+const S = { books:[], byId:new Map(), loaded:false, admin:new URLSearchParams(location.search).has("sprava"),
+  view:"wall", openId:null, hl:null, shelves:new Map(), spines:new Map(), cycle:0,
+  f:{q:"",status:"all",genre:"",lang:"",len:"",sort:"title"} };
 
 const $ = s => document.querySelector(s);
 function h(tag, attrs, ...kids){
@@ -205,8 +273,8 @@ const safeUrl = u => /^https:\/\//i.test(u||"") ? u : null;
 const stars = n => n? "★".repeat(n)+"☆".repeat(5-n):"";
 const plural = (n,a,b,c)=> n===1?a:n<5?b:c;
 let toastT;
-function toast(msg){ const t=$("#toast"); t.textContent=msg; t.hidden=false; clearTimeout(toastT); toastT=setTimeout(()=>t.hidden=true,3800); }
-const loc = b => b.case ? "Regál "+b.case+(b.shelf?" · police "+b.shelf:"") : "";
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.hidden=false; clearTimeout(toastT); toastT=setTimeout(()=>t.hidden=true,4200); }
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 
 /* ---------- CSV ---------- */
 function parseCSV(text){
@@ -238,11 +306,17 @@ function toBooks(rows){
       year:num("year"), language:g("language"), genres:g("genres").split(/[;|]/).map(s=>s.trim()).filter(Boolean),
       pages:num("pages"), publisher:g("publisher"), isbn:g("isbn").replace(/[^\dX]/gi,""), description:g("description"),
       status:st, rating:Math.min(5,num("rating")||0), case:g("case").toUpperCase(), shelf:num("shelf"),
-      coverUrl:safeUrl(g("coverUrl")), work:g("work"), addedAt:g("addedAt"), link:safeUrl(g("link")), check:!!g("check")
+      coverUrl:safeUrl(g("coverUrl")), work:g("work"), addedAt:g("addedAt"), link:safeUrl(g("link")), check:!!g("check"), pos:num("pos"), ord:n
     });
   });
   return out;
 }
+function csvCell(v){ v=String(v??""); return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; }
+function bookRow(b){
+  const m={genres:b.genres.join(";"),rating:b.rating||"",check:b.check?"ano":"",coverUrl:b.coverUrl||"",link:b.link||"",pos:b.pos||"",year:b.year||"",pages:b.pages||"",shelf:b.shelf||""};
+  return COLS.map(c=>csvCell(c in m?m[c]:b[c])).join(",");
+}
+const toCSV = list => [COLS.join(","),...list.map(bookRow)].join("\r\n")+"\r\n";
 async function load(){
   const url=CONFIG.csv+(CONFIG.csv.includes("?")?"&":"?")+"_="+Math.floor(Date.now()/60000);
   const res=await fetch(url); if(!res.ok) throw new Error(res.status);
@@ -250,12 +324,20 @@ async function load(){
   S.byId=new Map(S.books.map(b=>[b.id,b]));
 }
 
-/* ---------- cover ---------- */
+/* ---------- colours & covers ---------- */
+const HUES = Object.fromEntries(Object.entries({"komiks":205,"móda":330,"fantasy":270,"dětská":45,"sport":140,"humor":22,"literatura faktu":175,"sci-fi":235,"historie":8,"novela":300,"klasika":300,"film":255,"esej":190,"povídky":95,"ročenka":60,"příručka":160,"detektivka":350,"doprovodná kniha":290,"náboženství":120,"biografie":15,"román":340}).map(([k,v])=>[norm(k),v]));
+function genreHue(g){ if(!g) return null; const k=norm(g); return k in HUES? HUES[k] : hash(k)%360; }
+function bookColor(b){
+  const hu=genreHue(b.genres[0]);
+  const L=72+(hash(b.id)%9)-4;
+  return hu==null? `hsl(215 22% ${L}%)` : `hsl(${hu} 78% ${L}%)`;
+}
+function coverSrc(b){ return b.coverUrl || (b.isbn? `https://covers.openlibrary.org/b/isbn/${b.isbn}-M.jpg?default=false` : null); }
 function cover(b){
   const c=h("div",{class:"cover","aria-hidden":"true"});
-  c.style.setProperty("--c", CLOTH[hash(b.title+b.author)%CLOTH.length]);
-  c.append(h("div",{class:"rule"}),h("div",{class:"ct",text:b.title}),h("div",{class:"ca",text:b.author||""}));
-  const src=b.coverUrl || (b.isbn? `https://covers.openlibrary.org/b/isbn/${b.isbn}-M.jpg?default=false` : null);
+  c.style.setProperty("--bg-s", bookColor(b));
+  c.append(h("div",{class:"ct",text:b.title}),h("div",{class:"ca",text:b.author||""}));
+  const src=coverSrc(b);
   if(src){
     const img=h("img",{src,alt:"",loading:"lazy",referrerpolicy:"no-referrer"});
     img.onerror=()=>img.remove();
@@ -265,14 +347,14 @@ function cover(b){
   return c;
 }
 
-/* ---------- filtering & rendering ---------- */
+/* ---------- filtering ---------- */
+function anyFilter(){ const f=S.f; return !!(f.q||f.status!=="all"||f.genre||f.lang||f.len); }
 function matches(b){
   const f=S.f;
   if(f.status!=="all" && b.status!==f.status) return false;
   if(f.genre && !b.genres.includes(f.genre)) return false;
   if(f.lang && b.language!==f.lang) return false;
   if(f.len && lenBucket(b.pages)!==f.len) return false;
-  if(f.kase && b.case!==f.kase) return false;
   if(f.q){
     const hay=norm([b.title,b.originalTitle,b.author,b.genres.join(" "),b.language,b.publisher,b.description,b.isbn].join(" "));
     for(const w of norm(f.q).split(/\s+/)) if(w && !hay.includes(w)) return false;
@@ -281,7 +363,7 @@ function matches(b){
 }
 function sorted(list){
   const s=S.f.sort;
-  return list.sort((a,b)=>{
+  return [...list].sort((a,b)=>{
     if(s==="author") return coll.compare(surname(a.author),surname(b.author))||coll.compare(a.title,b.title);
     if(s==="rating") return (b.rating||0)-(a.rating||0)||coll.compare(a.title,b.title);
     if(s==="added") return String(b.addedAt||"").localeCompare(String(a.addedAt||""))||coll.compare(a.title,b.title);
@@ -289,52 +371,242 @@ function sorted(list){
     return coll.compare(a.title,b.title);
   });
 }
+
+/* ================= WALL ================= */
+const stage=$("#stage"), wall=$("#wall");
+const V={k:1,x:0,y:0,fit:1,touched:false};
+function spineW(b){ return b.pages? clamp(Math.round(b.pages/11),20,46) : 20+(hash(b.id)%16); }
+function spineH(b){ return 150+(hash(b.title)%46); }
+
+function buildShelves(){
+  S.shelves=new Map();
+  const placed=new Map(), loose=[];
+  S.books.forEach(b=>{
+    if(!b.case||!b.shelf){ loose.push(b); return; }
+    if(!placed.has(b.case)) placed.set(b.case,new Map());
+    const m=placed.get(b.case); if(!m.has(b.shelf)) m.set(b.shelf,[]);
+    m.get(b.shelf).push(b);
+  });
+  let ids=CONFIG.layout? CONFIG.layout.map(c=>c.id) : [...placed.keys()].sort(coll.compare);
+  for(const k of placed.keys()) if(!ids.includes(k)) ids.push(k);
+  let rows=Math.max(CONFIG.rows||0,1);
+  for(const m of placed.values()) for(const r of m.keys()) rows=Math.max(rows,r);
+  const cases=ids.map(id=>{
+    const lay=CONFIG.layout?.find(c=>c.id===id);
+    const m=placed.get(id)||new Map();
+    const shelves=[];
+    for(let r=1;r<=rows;r++){
+      const arr=(m.get(r)||[]).map((b,i)=>({b,i}));
+      arr.sort((a,b)=>((a.b.pos??(a.i+1))-(b.b.pos??(b.i+1)))||(a.i-b.i));
+      const list=arr.map(x=>x.b);
+      shelves.push(list);
+      S.shelves.set(id+"|"+r,list);
+    }
+    return {id,name:lay?.name||"Regál "+id,shelves};
+  });
+  if(loose.length) cases.push({id:"",name:"Nezařazené",shelves:[loose],loose:true});
+  return cases;
+}
+
+function renderWall(){
+  wall.replaceChildren(); S.spines=new Map();
+  const cases=buildShelves();
+  let cw=420;
+  for(const c of cases) for(const sh of c.shelves){
+    const w=sh.reduce((a,b)=>a+spineW(b)+2,0)+40+22;
+    cw=Math.max(cw,w);
+  }
+  wall.style.setProperty("--cw",cw+"px");
+  for(const c of cases){
+    const el=h("section",{class:"case"},
+      h("button",{class:"case-label",type:"button",onclick:()=>zoomToEl(el)},c.name));
+    c.shelves.forEach((list,i)=>{
+      const books=h("div",{class:"books"});
+      for(const b of list){
+        const sp=h("button",{class:"spine",type:"button","data-id":b.id,title:b.title+(b.author?" – "+b.author:""),"aria-label":b.title+(b.author?", "+b.author:""),onclick:()=>openBook(b.id)},
+          h("span",{class:"st",text:b.title}),
+          spineW(b)>=26&&b.author?h("span",{class:"sa ok",text:b.author}):null,
+          b.status==="read"?h("span",{class:"tick","aria-hidden":"true",text:"✓"}):null);
+        sp.style.setProperty("--w",spineW(b)+"px"); sp.style.setProperty("--h",spineH(b)+"px"); sp.style.setProperty("--bg-s",bookColor(b));
+        S.spines.set(b.id,sp); books.append(sp);
+      }
+      const shelf=h("div",{class:"shelf"},c.loose?null:h("button",{class:"shelf-no",type:"button",onclick:()=>zoomToEl(shelf),"aria-label":"Police "+(i+1)},String(i+1)),books);
+      el.append(shelf);
+    });
+    wall.append(el);
+  }
+  renderLegend();
+  applyFilter();
+  if(!V.touched) requestAnimationFrame(fitAll);
+}
+function applyFilter(){
+  const on=anyFilter();
+  for(const b of S.books){ const sp=S.spines.get(b.id); if(sp) sp.classList.toggle("dim",on&&!matches(b)); }
+  if(S.hl) highlight(S.hl,false);
+}
+function renderLegend(){
+  const cnt=new Map();
+  for(const b of S.books){ const g=b.genres[0]; if(g) cnt.set(g,(cnt.get(g)||0)+1); }
+  const top=[...cnt.entries()].sort((a,b)=>b[1]-a[1]).slice(0,10).map(e=>e[0]);
+  $("#legend").replaceChildren(...top.map(g=>{
+    const b=h("button",{class:"lg",type:"button","aria-pressed":String(S.f.genre===g),onclick:()=>{ S.f.genre=S.f.genre===g?"":g; renderControls(); renderAll(); }},h("i",{style:`--c:hsl(${genreHue(g)} 78% 66%)`}),g);
+    return b;
+  }));
+}
+
+/* camera */
+function applyT(){
+  wall.style.transform=`translate(${V.x}px,${V.y}px) scale(${V.k})`;
+  stage.classList.toggle("z-close",V.k>=2.2);
+  stage.classList.toggle("z-far",V.k<0.55);
+}
+function limits(){ return {min:Math.max(V.fit*0.9,0.05),max:8}; }
+function keepInView(){
+  const sw=stage.clientWidth, sh=stage.clientHeight, ww=wall.offsetWidth*V.k, wh=wall.offsetHeight*V.k, m=90;
+  V.x=clamp(V.x,-(ww-m),sw-m); V.y=clamp(V.y,-(wh-m),sh-m);
+}
+function setCam(x,y,k,anim){
+  const L=limits(); V.k=clamp(k,L.min,L.max); V.x=x; V.y=y; keepInView();
+  if(anim && !matchMedia("(prefers-reduced-motion:reduce)").matches){ wall.classList.add("anim"); clearTimeout(setCam.t); setCam.t=setTimeout(()=>wall.classList.remove("anim"),560); }
+  else wall.classList.remove("anim");
+  applyT();
+}
+function fitAll(anim){
+  const sw=stage.clientWidth, sh=stage.clientHeight; if(!sw||!sh) return;
+  const ww=wall.offsetWidth, wh=wall.offsetHeight;
+  const k=Math.min(sw/ww, sh/wh)*0.97;
+  V.fit=k; setCam((sw-ww*k)/2,(sh-wh*k)/2,k,anim===true);
+}
+function zoomAt(cx,cy,f,anim){
+  const r=stage.getBoundingClientRect(), sx=cx-r.left, sy=cy-r.top, L=limits();
+  const nk=clamp(V.k*f,L.min,L.max), q=nk/V.k;
+  setCam(sx-(sx-V.x)*q, sy-(sy-V.y)*q, nk, anim);
+}
+function rectIn(el){
+  const er=el.getBoundingClientRect(), wr=wall.getBoundingClientRect();
+  return {x:(er.left-wr.left)/V.k, y:(er.top-wr.top)/V.k, w:er.width/V.k, h:er.height/V.k};
+}
+function fitRect(r,pad=40,minK=0){
+  const sw=stage.clientWidth, sh=stage.clientHeight;
+  const k=Math.max(minK,Math.min((sw-pad*2)/r.w,(sh-pad*2)/r.h));
+  setCam(sw/2-(r.x+r.w/2)*k, sh/2-(r.y+r.h/2)*k, k, true);
+}
+function zoomToEl(el){ V.touched=true; hideHint(); fitRect(rectIn(el),30); }
+function highlight(id,fly=true){
+  S.hl=id;
+  for(const sp of wall.querySelectorAll(".spine.hl")) sp.classList.remove("hl");
+  const sp=S.spines.get(id); if(!sp) return;
+  sp.classList.add("hl");
+  if(fly){
+    V.touched=true; hideHint();
+    const r=rectIn(sp), sw=stage.clientWidth, sh=stage.clientHeight;
+    const k=clamp(Math.max(2.5,Math.min(3.6,sw/(r.w*10))),limits().min,limits().max);
+    setCam(sw/2-(r.x+r.w/2)*k, sh/2-(r.y+r.h/2)*k, k, true);
+  }
+}
+function hideHint(){ $("#hint").hidden=true; }
+
+/* gestures */
+const ptrs=new Map(); let travel=0, suppress=false;
+stage.addEventListener("pointerdown",e=>{
+  if(e.target.closest(".ctrl,.legend")) return;
+  ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY}); travel=0; suppress=false; stage.classList.add("grab"); wall.classList.remove("anim");
+});
+window.addEventListener("pointermove",e=>{
+  const p=ptrs.get(e.pointerId); if(!p) return;
+  if(ptrs.size===1){
+    const dx=e.clientX-p.x, dy=e.clientY-p.y; travel+=Math.hypot(dx,dy); p.x=e.clientX; p.y=e.clientY;
+    if(travel>6){ suppress=true; V.touched=true; hideHint(); setCam(V.x+dx,V.y+dy,V.k); }
+  } else if(ptrs.size===2){
+    const o=[...ptrs.entries()].find(([id])=>id!==e.pointerId)[1];
+    const d0=Math.hypot(p.x-o.x,p.y-o.y)||1, m0={x:(p.x+o.x)/2,y:(p.y+o.y)/2};
+    p.x=e.clientX; p.y=e.clientY;
+    const d1=Math.hypot(p.x-o.x,p.y-o.y)||1, m1={x:(p.x+o.x)/2,y:(p.y+o.y)/2};
+    suppress=true; V.touched=true; hideHint();
+    V.x+=m1.x-m0.x; V.y+=m1.y-m0.y; zoomAt(m1.x,m1.y,d1/d0);
+  }
+});
+for(const t of ["pointerup","pointercancel"]) window.addEventListener(t,e=>{ ptrs.delete(e.pointerId); if(!ptrs.size) stage.classList.remove("grab"); });
+stage.addEventListener("click",e=>{ if(suppress){ e.stopPropagation(); e.preventDefault(); suppress=false; } },true);
+stage.addEventListener("wheel",e=>{ e.preventDefault(); V.touched=true; hideHint(); zoomAt(e.clientX,e.clientY,Math.exp(-e.deltaY*(e.ctrlKey?0.012:0.0017))); },{passive:false});
+stage.addEventListener("dblclick",e=>{ if(e.target.closest(".ctrl,.legend")) return; V.touched=true; hideHint(); zoomAt(e.clientX,e.clientY,2,true); });
+$("#zIn").onclick=()=>{ V.touched=true; const r=stage.getBoundingClientRect(); zoomAt(r.left+r.width/2,r.top+r.height/2,1.6,true); };
+$("#zOut").onclick=()=>{ V.touched=true; const r=stage.getBoundingClientRect(); zoomAt(r.left+r.width/2,r.top+r.height/2,1/1.6,true); };
+$("#zFit").onclick=()=>{ V.touched=false; S.hl=null; applyFilter(); wall.querySelectorAll(".spine.hl").forEach(s=>s.classList.remove("hl")); fitAll(true); };
+window.addEventListener("resize",()=>{ if(S.view==="wall"){ if(!V.touched) fitAll(); else keepInView(), applyT(); } });
+
+/* ================= GRID ================= */
 function card(b, small){
   const el=h("article",{class:"card"},
     h("button",{class:"open",type:"button",onclick:()=>openBook(b.id),"aria-label":b.title+", "+(b.author||"")},
       cover(b), h("div",{class:"meta-t",text:b.title}), h("div",{class:"meta-a",text:b.author||""})));
   if(!small) el.append(h("div",{class:"row"},
-    S.admin&&b.check?h("span",{class:"pill",text:"ověřit"}):null,
+    S.admin&&b.check?h("span",{class:"pill check",text:"ověřit"}):null,
     b.status!=="unknown"?h("span",{class:"pill "+b.status,text:STATUS_LABEL[b.status]}):null,
     b.rating?h("span",{class:"stars","aria-label":b.rating+" z 5",text:"★".repeat(b.rating)}):null));
   return el;
 }
-function renderControls(){
-  const uniq=(fn)=>[...new Set(S.books.flatMap(fn).filter(Boolean))].sort(coll.compare);
-  const sel=(id,first,vals,cur,fmt=v=>v)=>$(id).replaceChildren(h("option",{value:""},first),...vals.map(v=>h("option",{value:v,selected:v===cur},fmt(v))));
-  sel("#fGenre","Všechny žánry",uniq(b=>b.genres),S.f.genre);
-  sel("#fLang","Všechny jazyky",uniq(b=>[b.language]),S.f.lang);
-  sel("#fCase","Všechny regály",uniq(b=>[b.case]),S.f.kase,v=>"Regál "+v);
-  const chips=$("#statusChips"); chips.replaceChildren();
-  for(const [k,l] of [["all","Vše"],...STATUS])
-    chips.append(h("button",{class:"chip",type:"button","aria-pressed":String(S.f.status===k),onclick:()=>{S.f.status=k;renderControls();renderGrid();}},l));
-}
 function renderGrid(){
-  const all=S.books, list=sorted(all.filter(matches));
-  $("#count").textContent = !S.loaded ? "Načítám katalog…" :
-    all.length ? `${all.length} ${plural(all.length,"kniha","knihy","knih")} · ${all.filter(b=>b.status==="read").length} přečteno`+(list.length!==all.length?` · zobrazeno ${list.length}`:"") : "Zatím žádné knihy";
+  const list=sorted(S.books.filter(matches));
   $("#grid").replaceChildren(...list.map(b=>card(b)));
   const e=$("#empty");
-  if(S.loaded && !all.length){ e.replaceChildren(h("h2",{text:"Knihovna je zatím prázdná"}),h("p",{text:"Přidejte první řádek do tabulky."})); e.hidden=false; }
+  if(S.loaded && !S.books.length){ e.replaceChildren(h("h2",{text:"Knihovna je zatím prázdná"}),h("p",{text:"Přidejte první řádek do tabulky."})); e.hidden=false; }
   else if(S.loaded && !list.length){ e.replaceChildren(h("h2",{text:"Nic neodpovídá"}),h("p",{text:"Zkuste jiné slovo nebo zrušte filtry."})); e.hidden=false; }
   else e.hidden=true;
 }
 
-/* ---------- detail ---------- */
+/* ================= common render ================= */
+function renderControls(){
+  const uniq=fn=>[...new Set(S.books.flatMap(fn).filter(Boolean))].sort(coll.compare);
+  const sel=(id,first,vals,cur)=>$(id).replaceChildren(h("option",{value:""},first),...vals.map(v=>h("option",{value:v,selected:v===cur},v)));
+  sel("#fGenre","Všechny žánry",uniq(b=>b.genres),S.f.genre);
+  sel("#fLang","Všechny jazyky",uniq(b=>[b.language]),S.f.lang);
+  const chips=$("#statusChips"); chips.replaceChildren();
+  for(const [k,l] of [["all","Vše"],...STATUS])
+    chips.append(h("button",{class:"chip",type:"button","aria-pressed":String(S.f.status===k),onclick:()=>{S.f.status=k;renderControls();renderAll();}},l));
+}
+function renderCount(){
+  const all=S.books, n=all.filter(matches).length;
+  $("#count").textContent = !S.loaded ? "Načítám…" :
+    !all.length ? "Zatím žádné knihy" :
+    anyFilter() ? `${n} z ${all.length} knih` : `${all.length} ${plural(all.length,"kniha","knihy","knih")} · ${all.filter(b=>b.status==="read").length} přečteno`;
+}
+function renderAll(){ renderCount(); if(S.view==="wall"){ applyFilter(); renderLegend(); } else renderGrid(); }
+function setView(v){
+  S.view=v;
+  $("#viewWall").hidden=v!=="wall"; $("#viewGrid").hidden=v!=="grid";
+  $("#tabWall").setAttribute("aria-pressed",String(v==="wall")); $("#tabGrid").setAttribute("aria-pressed",String(v==="grid"));
+  if(v==="wall"){ requestAnimationFrame(()=>{ if(!V.touched) fitAll(); else { keepInView(); applyT(); } applyFilter(); renderLegend(); }); }
+  else renderGrid();
+  renderCount();
+}
+$("#tabWall").onclick=()=>setView("wall");
+$("#tabGrid").onclick=()=>setView("grid");
+
+/* ================= sheet ================= */
 let scrim=null;
-function closeSheet(){ if(scrim){scrim.remove();scrim=null;} S.openId=null; document.body.style.overflow=""; try{ if(location.hash) history.replaceState(null,"",location.pathname+location.search);}catch{} }
+function closeSheet(){ if(scrim){scrim.remove();scrim=null;} S.openId=null; try{ if(location.hash) history.replaceState(null,"",location.pathname+location.search);}catch{} }
 function sheet(label, ...content){
   closeSheet();
   scrim=h("div",{class:"scrim",onclick:e=>{if(e.target===scrim) closeSheet();}});
   const sh=h("div",{class:"sheet",role:"dialog","aria-modal":"true","aria-label":label},
     h("div",{class:"sheet-head"},h("span",{class:"note",text:label}),h("button",{class:"btn ghost",type:"button",onclick:closeSheet},"Zavřít ✕")),
     ...content);
-  scrim.append(sh); document.body.append(scrim); document.body.style.overflow="hidden";
+  scrim.append(sh); document.body.append(scrim);
   sh.querySelector("button")?.focus();
 }
-document.addEventListener("keydown",e=>{ if(e.key==="Escape" && scrim) closeSheet(); });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&scrim) closeSheet(); });
 
-function borrowText(b){ return `Ahoj, rád(a) bych si půjčil(a) knihu „${b.title}“${b.author?" ("+b.author+")":""}. Kdy by se to hodilo?`; }
+function whereText(b){
+  if(!b.case||!b.shelf) return "";
+  const list=S.shelves.get(b.case+"|"+b.shelf)||[]; const i=list.findIndex(x=>x.id===b.id);
+  const name=CONFIG.layout?.find(c=>c.id===b.case)?.name||"Regál "+b.case;
+  return `${name} · police ${b.shelf}`+(i>=0?` · ${i+1}. zleva`:"");
+}
+function showInShelf(id){
+  closeSheet(); setView("wall");
+  requestAnimationFrame(()=>requestAnimationFrame(()=>highlight(id,true)));
+}
 function openBook(id){
   const b=S.byId.get(id); if(!b) return;
   S.openId=id; try{ history.replaceState(null,"","#"+encodeURIComponent(id)); }catch{}
@@ -342,12 +614,16 @@ function openBook(id){
   const add=(k,v)=>{ if(v!=null&&v!=="") facts.append(h("dt",{text:k}),h("dd",{text:String(v)})); };
   if(b.originalTitle && norm(b.originalTitle)!==norm(b.title)) add("Originál",b.originalTitle);
   add("Rok",b.year); add("Jazyk",b.language); add("Žánr",b.genres.join(", ")); add("Rozsah",b.pages?b.pages+" stran":"");
-  add("Vydal",b.publisher); add("ISBN",b.isbn); add("Umístění",loc(b)); add("Stav",STATUS_LABEL[b.status]); if(b.rating) add("Hodnocení",stars(b.rating));
+  add("Vydal",b.publisher); add("ISBN",b.isbn); add("Stav",STATUS_LABEL[b.status]); if(b.rating) add("Hodnocení",stars(b.rating));
   const q=encodeURIComponent([b.title,b.author].filter(Boolean).join(" "));
   const same=S.books.filter(x=>x.id!==b.id && b.author && norm(x.author)===norm(b.author));
   const copies=same.filter(x=>workKey(x)===workKey(b)), byAuthor=same.filter(x=>workKey(x)!==workKey(b));
+  const wt=whereText(b);
   const body=h("div",{},
-    h("div",{class:"detail"},cover(b),h("div",{style:"min-width:0"},h("h2",{text:b.title}),h("p",{class:"au",text:b.author||"Neznámý autor"}),facts,b.check?h("p",{class:"note",text:"Určeno podle fotky hřbetu, údaje je potřeba ověřit."}):null)),
+    h("div",{class:"detail"},cover(b),h("div",{style:"min-width:0"},h("h2",{text:b.title}),h("p",{class:"au",text:b.author||"Neznámý autor"}),facts,
+      b.check?h("p",{class:"note",style:"margin-top:8px",text:"Určeno podle fotky hřbetu, údaje je potřeba ověřit."}):null)),
+    h("div",{class:"section"},h("h3",{text:"Kde stojí"}),
+      h("div",{class:"where"},h("strong",{text:wt||"Zatím bez místa v regálu"}),wt?h("button",{class:"btn primary",type:"button",onclick:()=>showInShelf(b.id)},"Ukázat v regálu"):null)),
     h("div",{class:"section"},h("h3",{text:"O knize"}),b.description?h("p",{class:"desc",text:b.description}):h("p",{class:"note",text:"Popis zatím nemáme."})),
     h("div",{class:"section"},h("h3",{text:"Najít na webu"}),h("div",{class:"links"},
       b.link?h("a",{href:b.link,target:"_blank",rel:"noopener"},"Podrobnosti ↗"):null,
@@ -356,56 +632,44 @@ function openBook(id){
       h("a",{href:"https://www.goodreads.com/search?q="+q,target:"_blank",rel:"noopener"},"Goodreads ↗"))));
   if(copies.length) body.append(h("div",{class:"section"},h("h3",{text:"Další výtisk"+(copies.length>1?"y":"")+" této knihy"}),h("div",{class:"mini"},...copies.map(x=>card(x,true)))));
   if(byAuthor.length) body.append(h("div",{class:"section"},h("h3",{text:`Další ${byAuthor.length} ${plural(byAuthor.length,"kniha","knihy","knih")} od tohoto autora`}),h("div",{class:"mini"},...byAuthor.map(x=>card(x,true)))));
-
-  const txt=borrowText(b);
-  const actions=h("div",{class:"section"});
-  const box=h("div",{class:"copybox",hidden:true},h("p",{id:"btxt",text:txt}),
-    h("button",{class:"btn",type:"button",onclick:async e=>{ try{ await navigator.clipboard.writeText(txt); e.currentTarget.textContent="Zkopírováno"; }catch{ const r=document.createRange(); r.selectNodeContents($("#btxt")); const s=getSelection(); s.removeAllRanges(); s.addRange(r); } }},"Zkopírovat zprávu"),
-    h("p",{class:"note",style:"margin-top:8px",text:CONFIG.ownerEmail?`Pošlete ji na ${CONFIG.ownerEmail} nebo majitelům zprávou.`:"Pošlete ji majitelům e-mailem nebo zprávou."}));
-  if(CONFIG.ownerEmail){
-    actions.append(h("a",{class:"btn primary",href:`mailto:${CONFIG.ownerEmail}?subject=${encodeURIComponent("Půjčení knihy: "+b.title)}&body=${encodeURIComponent(txt)}`,onclick:()=>{box.hidden=false;}},"Chci si půjčit"));
-  } else actions.append(h("button",{class:"btn primary",type:"button",onclick:()=>{box.hidden=false;}},"Chci si půjčit"));
-  actions.append(box);
-  body.append(actions);
   sheet("Kniha",body);
 }
 window.addEventListener("hashchange",()=>{ const id=decodeURIComponent(location.hash.slice(1)); if(id && S.byId.has(id) && S.openId!==id) openBook(id); });
 
-/* ---------- přidání knihy (správa) ---------- */
+/* ================= správa: přidání knihy ================= */
 function slug(s){ return norm(s).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40)||"kniha"; }
-async function lookup({isbn,title}){
-  // Open Library
+async function lookupOL({isbn,title}){
   try{
-    const u = isbn ? `https://openlibrary.org/search.json?isbn=${encodeURIComponent(isbn)}&limit=1&fields=title,author_name,first_publish_year,number_of_pages_median,subject,publisher,isbn,language`
-                   : `https://openlibrary.org/search.json?q=${encodeURIComponent(title)}&limit=1&fields=title,author_name,first_publish_year,number_of_pages_median,subject,publisher,isbn,language`;
+    const u=`https://openlibrary.org/search.json?${isbn?"isbn="+encodeURIComponent(isbn):"q="+encodeURIComponent(title)}&limit=1&fields=title,author_name,first_publish_year,number_of_pages_median,subject,publisher,isbn`;
     const d=(await (await fetch(u)).json()).docs?.[0];
-    if(d) return {title:d.title,author:(d.author_name||[])[0],year:d.first_publish_year,pages:d.number_of_pages_median,genres:(d.subject||[]).slice(0,3),publisher:(d.publisher||[])[0],isbn:isbn||(d.isbn||[])[0],src:"Open Library"};
+    if(d) return {title:d.title,author:(d.author_name||[])[0],year:d.first_publish_year,pages:d.number_of_pages_median,genres:(d.subject||[]).slice(0,3),publisher:(d.publisher||[])[0],isbn:isbn||(d.isbn||[])[0]};
   }catch{}
   return null;
 }
-async function lookupGoogle({isbn,title}){
+async function lookupGB({isbn,title}){
   try{
     const q=isbn?`isbn:${isbn}`:`intitle:${title}`;
-    const d=(await (await fetch(`https://www.googleapis.com/books/v1/volumes?q=${encodeURIComponent(q)}&maxResults=1&langRestrict=cs`)).json()).items?.[0]?.volumeInfo;
-    if(d){
-      const id=(d.industryIdentifiers||[]).find(x=>x.type==="ISBN_13")?.identifier||isbn;
-      return {title:d.title,author:(d.authors||[])[0],year:parseInt(d.publishedDate)||null,pages:d.pageCount,genres:(d.categories||[]).slice(0,3),publisher:d.publisher,isbn:id,description:d.description,language:d.language==="cs"?"čeština":d.language==="en"?"angličtina":d.language,coverUrl:safeUrl((d.imageLinks?.thumbnail||"").replace("http://","https://")),src:"Google Knihy"};
-    }
+    const d=(await (await fetch(`https://www.googleapis.com/books/v1/volumes?q=${encodeURIComponent(q)}&maxResults=1`)).json()).items?.[0]?.volumeInfo;
+    if(d) return {title:d.title,author:(d.authors||[])[0],year:parseInt(d.publishedDate)||null,pages:d.pageCount,genres:(d.categories||[]).slice(0,3),publisher:d.publisher,
+      isbn:(d.industryIdentifiers||[]).find(x=>x.type==="ISBN_13")?.identifier||isbn,description:d.description,
+      language:d.language==="cs"?"čeština":d.language==="en"?"angličtina":d.language,coverUrl:gbCover(d)};
   }catch{}
   return null;
 }
+function gbCover(v){ const u=(v.imageLinks?.thumbnail||v.imageLinks?.smallThumbnail||"").replace("http://","https://").replace("&edge=curl",""); return safeUrl(u); }
 function openAdd(){
   const F={};
   const fld=(label,name,type="text",extra={})=>h("label",{class:"fld"},label,F[name]=h("input",{name,type,...extra}));
   const status=h("div",{class:"status"});
   const isbnIn=h("input",{type:"text",inputmode:"numeric",placeholder:"ISBN (978…)"});
-  const titleIn=h("input",{type:"text",placeholder:"nebo název a autor"});
+  const titleIn=h("input",{type:"text",placeholder:"nebo název a autor",style:"flex:1"});
   const form=h("form",{class:"edit"},
     h("div",{class:"f2"},fld("Název *","title","text",{required:true}),fld("Autor","author")),
     h("div",{class:"f2"},fld("Původní název","originalTitle"),fld("Rok prvního vydání","year","number")),
     h("div",{class:"f2"},fld("Jazyk výtisku","language","text",{value:"čeština"}),fld("Žánry (středník)","genres")),
     h("div",{class:"f2"},fld("Počet stran","pages","number"),fld("Nakladatel","publisher")),
-    h("div",{class:"f2"},fld("ISBN","isbn"),h("div",{class:"f2"},fld("Regál","case","text",{maxlength:3}),fld("Police","shelf","number"))),
+    h("div",{class:"f2"},fld("ISBN","isbn"),h("div",{class:"f2"},fld("Regál (písmeno)","case","text",{maxlength:3}),fld("Police (shora)","shelf","number"))),
+    fld("Pořadí na polici zleva (nepovinné)","pos","number"),
     fld("Odkaz na obálku (https://…)","coverUrl","url"),
     h("label",{class:"fld"},"Popis",F.description=h("textarea",{name:"description"})),
     h("button",{class:"btn primary",type:"submit"},"Vytvořit řádek pro tabulku"));
@@ -414,59 +678,147 @@ function openAdd(){
     const isbn=isbnIn.value.replace(/[^\dX]/gi,""), title=titleIn.value.trim();
     if(!isbn&&!title){ isbnIn.focus(); return; }
     status.textContent="Hledám…";
-    const a=await lookup({isbn,title}), g=await lookupGoogle({isbn:isbn||a?.isbn,title});
-    const d={...(a||{}),...Object.fromEntries(Object.entries(g||{}).filter(([,v])=>v))};
+    const a=await lookupOL({isbn,title}), g=await lookupGB({isbn:isbn||a?.isbn,title});
     if(!a&&!g){ status.textContent="Nic jsem nenašel. Vyplňte údaje ručně."; if(isbn) F.isbn.value=isbn; return; }
-    for(const k of ["title","author","year","pages","publisher","isbn","description","coverUrl","language"]) if(d[k]&&!F[k].value||k==="language"&&d[k]) F[k].value=d[k];
+    const d={...(a||{}),...Object.fromEntries(Object.entries(g||{}).filter(([,v])=>v))};
+    for(const k of ["title","author","year","pages","publisher","isbn","description","coverUrl"]) if(d[k]&&!F[k].value) F[k].value=d[k];
+    if(d.language) F.language.value=d.language;
     if(d.genres?.length&&!F.genres.value) F.genres.value=d.genres.join(";");
-    status.textContent=`Nalezeno (${[a&&"Open Library",g&&"Google Knihy"].filter(Boolean).join(", ")}). Zkontrolujte a doplňte regál a police.`;
+    status.textContent="Nalezeno. Zkontrolujte údaje a doplňte regál a polici.";
   }
-  const camBtn=("BarcodeDetector" in window)?h("button",{class:"btn",type:"button",onclick:scan},"Skenovat čárový kód"):null;
   let stream=null;
-  async function scan(){
-    const v=h("video",{id:"cam",playsinline:true,muted:true}); camBtn.after(v);
+  const stop=()=>{ stream?.getTracks().forEach(t=>t.stop()); stream=null; };
+  async function scan(e){
+    const v=h("video",{id:"cam",playsinline:true,muted:true}); e.currentTarget.after(v);
     try{
       stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}}); v.srcObject=stream; await v.play();
       const det=new BarcodeDetector({formats:["ean_13","ean_8"]}); status.textContent="Namiřte na čárový kód na zadní straně knihy…";
       const tick=async()=>{ if(!stream) return;
-        try{ const c=(await det.detect(v)).find(x=>/^(97[89])\d{10}$/.test(x.rawValue)); if(c){ stop(); v.remove(); isbnIn.value=c.rawValue; run(); return; } }catch{}
+        try{ const c=(await det.detect(v)).find(x=>/^97[89]\d{10}$/.test(x.rawValue)); if(c){ stop(); v.remove(); isbnIn.value=c.rawValue; run(); return; } }catch{}
         setTimeout(tick,300); };
       tick();
     }catch{ status.textContent="Kameru se nepodařilo spustit. Zadejte ISBN ručně."; v.remove(); }
   }
-  function stop(){ stream?.getTracks().forEach(t=>t.stop()); stream=null; }
   form.addEventListener("submit",e=>{
     e.preventDefault();
     const val=n=>String(F[n].value||"").trim();
     const row={id:slug(val("title")+"-"+(val("author").split(" ").pop()||"")),title:val("title"),author:val("author"),originalTitle:val("originalTitle"),year:val("year"),language:val("language"),
       genres:val("genres"),pages:val("pages"),publisher:val("publisher"),isbn:val("isbn").replace(/[^\dX]/gi,""),description:val("description"),status:"unknown",rating:"",case:val("case").toUpperCase(),
-      shelf:val("shelf"),coverUrl:val("coverUrl"),work:"",addedAt:new Date().toISOString().slice(0,10),link:"https://www.databazeknih.cz/search?q="+encodeURIComponent(val("title")+" "+val("author").split(",")[0]),check:""};
+      shelf:val("shelf"),coverUrl:val("coverUrl"),work:"",addedAt:new Date().toISOString().slice(0,10),
+      link:"https://www.databazeknih.cz/search?q="+encodeURIComponent(val("title")+" "+val("author").split(",")[0]),check:"",pos:val("pos")};
     const line=COLS.map(c=>String(row[c]??"").replace(/[\t\r\n]+/g," ")).join("\t");
     out.replaceChildren(h("h3",{text:"Řádek pro tabulku"}),h("div",{class:"mono",text:line}),
-      h("p",{class:"note",text:"Zkopírujte a vložte do první prázdné buňky ve sloupci „id“ v Google Tabulce. Údaje se rozdělí do sloupců samy."}),
+      h("p",{class:"note",text:"Zkopírujte a vložte do první prázdné buňky ve sloupci „id“ v Google Tabulce (nebo na konec books.csv). Údaje se rozdělí do sloupců samy."}),
       h("div",{class:"row"},h("button",{class:"btn primary",type:"button",onclick:async e=>{ try{ await navigator.clipboard.writeText(line); e.currentTarget.textContent="Zkopírováno"; }catch{ toast("Označte text a zkopírujte ho ručně."); } }},"Zkopírovat řádek"),
         CONFIG.sheetUrl?h("a",{class:"btn",href:CONFIG.sheetUrl,target:"_blank",rel:"noopener"},"Otevřít tabulku ↗"):null));
     out.hidden=false;
   });
   sheet("Správa",h("h2",{text:"Přidat knihu"}),
-    h("div",{class:"drop"},isbnIn,titleIn,h("div",{class:"inline"},h("button",{class:"btn primary",type:"button",onclick:run},"Dohledat"),camBtn),status),
+    h("div",{class:"drop"},isbnIn,h("div",{class:"inline"},titleIn),
+      h("div",{class:"inline"},h("button",{class:"btn primary",type:"button",onclick:run},"Dohledat"),("BarcodeDetector" in window)?h("button",{class:"btn",type:"button",onclick:scan},"Skenovat čárový kód"):null),status),
     h("div",{class:"section"},form,out));
-  const old=closeSheet;
 }
 
-/* ---------- wiring ---------- */
+/* ================= správa: obálky a údaje z Google Knih ================= */
+function simTokens(s){ return new Set(norm(s).split(/[^a-z0-9]+/).filter(w=>w.length>1)); }
+function dice(a,b){ const A=simTokens(a),B=simTokens(b); if(!A.size||!B.size) return 0; let n=0; for(const w of A) if(B.has(w)) n++; return 2*n/(A.size+B.size); }
+async function gbSearch(q,lang){
+  const u=`https://www.googleapis.com/books/v1/volumes?q=${encodeURIComponent(q)}&maxResults=6&printType=books${lang?"&langRestrict="+lang:""}`;
+  const r=await fetch(u); if(r.status===429) throw new Error("limit"); if(!r.ok) throw new Error("http "+r.status);
+  return (await r.json()).items||[];
+}
+function pickBest(b,items){
+  const want=b.title.replace(/\(.*?\)/g,"").trim(), sn=norm(surname((b.author||"").split(",")[0]));
+  let best=null;
+  for(const it of items){
+    const v=it.volumeInfo||{}; const t=[v.title,v.subtitle].filter(Boolean).join(" ");
+    const s=dice(want,t), aok=sn&&(v.authors||[]).some(a=>norm(a).includes(sn));
+    const score=Math.min(1,s*0.8+(aok?0.2:0)+(b.author?0:0.2*s));
+    if(!best||score>best.score) best={score,v,t};
+  }
+  return best;
+}
+async function findFor(b){
+  const title=b.title.replace(/\(.*?\)/g,"").trim(), sn=surname((b.author||"").split(",")[0]);
+  const q=`intitle:${title}`+(sn?` inauthor:${sn}`:"");
+  let items=await gbSearch(q,"cs"); if(!items.length) items=await gbSearch(q,"");
+  const best=pickBest(b,items); if(!best) return null;
+  const v=best.v;
+  return {score:best.score,matched:`${best.t}${v.authors?" – "+v.authors.join(", "):""}`,cover:gbCover(v),
+    isbn:(v.industryIdentifiers||[]).find(x=>x.type==="ISBN_13")?.identifier||"",pages:v.pageCount||null,
+    year:parseInt(v.publishedDate)||null,publisher:v.publisher||"",desc:v.language==="cs"?(v.description||""):""};
+}
+function openEnrich(){
+  const todo=S.books.filter(b=>!b.coverUrl);
+  const R=[]; let running=false;
+  const prog=h("p",{class:"note"}), list=h("div",{class:"enr"}), actions=h("div",{class:"inline",style:"margin-top:12px",hidden:true});
+  const go=h("button",{class:"btn primary",type:"button"},`Hledat u ${todo.length} knih`);
+  go.onclick=async()=>{
+    if(running) return; running=true; go.disabled=true;
+    let i=0;
+    for(const b of todo){
+      i++; prog.textContent=`Hledám ${i} z ${todo.length}: ${b.title}`;
+      let rec=null, err="";
+      try{ rec=await findFor(b); }catch(e){ err=e.message==="limit"?"Google Knihy chtějí chvíli počkat. Zkuste to později.":"Nepodařilo se spojit."; }
+      const ok=!!rec && rec.score>=0.6;
+      const cb=h("input",{type:"checkbox",checked:ok,disabled:!rec,"aria-label":"Použít"});
+      const thumb=rec?.cover?h("img",{src:rec.cover,alt:"",referrerpolicy:"no-referrer"}):h("div",{class:"ph"});
+      list.append(h("label",{class:"er"},cb,thumb,h("span",{},h("strong",{text:b.title}),h("small",{text:rec?`nalezeno: ${rec.matched} (shoda ${Math.round(rec.score*100)} %)`:(err||"nenalezeno")}))));
+      R.push({b,rec,cb});
+      if(err==="Google Knihy chtějí chvíli počkat. Zkuste to později.") break;
+      await new Promise(r=>setTimeout(r,350));
+    }
+    prog.textContent=`Hotovo. Zaškrtnuté knihy se doplní, ostatní zůstanou beze změny. Zkontrolujte, že obálky sedí.`;
+    actions.hidden=false; running=false;
+  };
+  function build(){
+    const upd=new Map();
+    for(const {b,rec,cb} of R) if(rec&&cb.checked){
+      const n={...b};
+      if(rec.cover) n.coverUrl=rec.cover;
+      if(!n.isbn&&rec.isbn) n.isbn=rec.isbn;
+      if(!n.pages&&rec.pages) n.pages=rec.pages;
+      if(!n.year&&rec.year) n.year=rec.year;
+      if(!n.publisher&&rec.publisher) n.publisher=rec.publisher;
+      if(!n.description&&rec.desc) n.description=rec.desc;
+      upd.set(b.id,n);
+    }
+    return toCSV(S.books.map(b=>upd.get(b.id)||b));
+  }
+  actions.append(
+    h("button",{class:"btn primary",type:"button",onclick:()=>{
+      const blob=new Blob(["﻿"+build()],{type:"text/csv;charset=utf-8"});
+      const a=h("a",{href:URL.createObjectURL(blob),download:"books.csv"}); document.body.append(a); a.click(); a.remove();
+    }},"Stáhnout nový books.csv"),
+    h("button",{class:"btn",type:"button",onclick:async e=>{ try{ await navigator.clipboard.writeText(build()); e.currentTarget.textContent="Zkopírováno"; }catch{ toast("Kopírování se nepovedlo, použijte stažení."); } }},"Zkopírovat CSV"));
+  sheet("Správa",h("h2",{text:"Dohledat obálky a údaje"}),
+    h("p",{class:"note",text:"Pro knihy bez obálky se zkusí najít obálka, ISBN, počet stran, rok a nakladatel v Google Knihách. Na webu se nic nezmění, dokud nový books.csv nenahrajete na GitHub (Add file → Upload files)."}),
+    go,prog,list,actions);
+}
+
+/* ================= wiring ================= */
 let qT;
-$("#q").addEventListener("input",e=>{ clearTimeout(qT); qT=setTimeout(()=>{ S.f.q=e.target.value; renderGrid(); },120); });
-for(const [id,key] of [["#fGenre","genre"],["#fLang","lang"],["#fLen","len"],["#fCase","kase"],["#fSort","sort"]])
-  $(id).addEventListener("change",e=>{ S.f[key]=e.target.value; renderGrid(); });
-if(S.admin){ $("#btnAdd").hidden=false; $("#btnAdd").onclick=openAdd; }
+$("#q").addEventListener("input",e=>{ clearTimeout(qT); qT=setTimeout(()=>{ S.f.q=e.target.value; S.cycle=0; renderAll(); },120); });
+$("#q").addEventListener("keydown",e=>{
+  if(e.key!=="Enter") return; e.preventDefault();
+  clearTimeout(qT); if(S.f.q!==e.target.value){ S.f.q=e.target.value; S.cycle=0; renderAll(); }
+  const hits=[]; for(const sp of wall.querySelectorAll(".spine")){ const b=S.byId.get(sp.dataset.id); if(b&&matches(b)) hits.push(b); }
+  if(!hits.length){ toast("Nic neodpovídá."); return; }
+  setView("wall"); const b=hits[S.cycle%hits.length]; S.cycle++;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>highlight(b.id,true)));
+  if(hits.length>1) toast(`${((S.cycle-1)%hits.length)+1} z ${hits.length}. Enter ukáže další.`);
+});
+for(const [id,key] of [["#fGenre","genre"],["#fLang","lang"],["#fLen","len"],["#fSort","sort"]])
+  $(id).addEventListener("change",e=>{ S.f[key]=e.target.value; renderAll(); });
+if(S.admin){ $("#btnAdd").hidden=false; $("#btnAdd").onclick=openAdd; $("#btnEnrich").hidden=false; $("#btnEnrich").onclick=openEnrich; }
 document.title=CONFIG.title; $("#title").textContent=CONFIG.title;
 
-renderControls(); renderGrid();
+renderControls(); renderCount();
 load().then(()=>{
-  S.loaded=true; renderControls(); renderGrid();
+  S.loaded=true; renderControls(); renderWall(); renderCount();
+  if(S.view==="grid") renderGrid();
   const id=decodeURIComponent(location.hash.slice(1)); if(id && S.byId.has(id)) openBook(id);
-}).catch(()=>{ S.loaded=true; $("#count").textContent="Katalog se nepodařilo načíst. Zkuste stránku obnovit."; renderGrid(); });
+}).catch(()=>{ S.loaded=true; $("#count").textContent="Katalog se nepodařilo načíst. Zkuste stránku obnovit."; });
 </script>
 </body>
 </html>
