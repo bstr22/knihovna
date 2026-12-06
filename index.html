@@ -176,7 +176,7 @@ const CONFIG = {
 const STATUS = [["unknown","Neznámý"],["unread","Nepřečteno"],["reading","Čtu"],["read","Přečteno"],["abandoned","Odloženo"]];
 const STATUS_LABEL = Object.fromEntries(STATUS);
 const STATUS_ALIAS = {"neznámý":"unknown","neznamy":"unknown","nepřečteno":"unread","neprecteno":"unread","čtu":"reading","ctu":"reading","přečteno":"read","precteno":"read","odloženo":"abandoned","odlozeno":"abandoned"};
-const COLS = ["id","title","author","originalTitle","year","language","genres","pages","publisher","isbn","description","status","rating","case","shelf","coverUrl","work","addedAt"];
+const COLS = ["id","title","author","originalTitle","year","language","genres","pages","publisher","isbn","description","status","rating","case","shelf","coverUrl","work","addedAt","link","check"];
 const CLOTH = ["#2f4858","#5b3a29","#1f5c46","#6b2d3c","#3d3b6b","#7a5c1e","#2e5e6e","#4a4a48","#8a3b2a","#355c3a","#5a2f55","#24425e"];
 
 const S = {books:[], byId:new Map(), loaded:false, admin:new URLSearchParams(location.search).has("sprava"), openId:null,
@@ -238,7 +238,7 @@ function toBooks(rows){
       year:num("year"), language:g("language"), genres:g("genres").split(/[;|]/).map(s=>s.trim()).filter(Boolean),
       pages:num("pages"), publisher:g("publisher"), isbn:g("isbn").replace(/[^\dX]/gi,""), description:g("description"),
       status:st, rating:Math.min(5,num("rating")||0), case:g("case").toUpperCase(), shelf:num("shelf"),
-      coverUrl:safeUrl(g("coverUrl")), work:g("work"), addedAt:g("addedAt")
+      coverUrl:safeUrl(g("coverUrl")), work:g("work"), addedAt:g("addedAt"), link:safeUrl(g("link")), check:!!g("check")
     });
   });
   return out;
@@ -294,6 +294,7 @@ function card(b, small){
     h("button",{class:"open",type:"button",onclick:()=>openBook(b.id),"aria-label":b.title+", "+(b.author||"")},
       cover(b), h("div",{class:"meta-t",text:b.title}), h("div",{class:"meta-a",text:b.author||""})));
   if(!small) el.append(h("div",{class:"row"},
+    S.admin&&b.check?h("span",{class:"pill",text:"ověřit"}):null,
     b.status!=="unknown"?h("span",{class:"pill "+b.status,text:STATUS_LABEL[b.status]}):null,
     b.rating?h("span",{class:"stars","aria-label":b.rating+" z 5",text:"★".repeat(b.rating)}):null));
   return el;
@@ -346,9 +347,10 @@ function openBook(id){
   const same=S.books.filter(x=>x.id!==b.id && b.author && norm(x.author)===norm(b.author));
   const copies=same.filter(x=>workKey(x)===workKey(b)), byAuthor=same.filter(x=>workKey(x)!==workKey(b));
   const body=h("div",{},
-    h("div",{class:"detail"},cover(b),h("div",{style:"min-width:0"},h("h2",{text:b.title}),h("p",{class:"au",text:b.author||"Neznámý autor"}),facts)),
+    h("div",{class:"detail"},cover(b),h("div",{style:"min-width:0"},h("h2",{text:b.title}),h("p",{class:"au",text:b.author||"Neznámý autor"}),facts,b.check?h("p",{class:"note",text:"Určeno podle fotky hřbetu, údaje je potřeba ověřit."}):null)),
     h("div",{class:"section"},h("h3",{text:"O knize"}),b.description?h("p",{class:"desc",text:b.description}):h("p",{class:"note",text:"Popis zatím nemáme."})),
     h("div",{class:"section"},h("h3",{text:"Najít na webu"}),h("div",{class:"links"},
+      b.link?h("a",{href:b.link,target:"_blank",rel:"noopener"},"Podrobnosti ↗"):null,
       h("a",{href:"https://www.databazeknih.cz/search?q="+q,target:"_blank",rel:"noopener"},"Databáze knih ↗"),
       h("a",{href:"https://www.google.com/search?tbm=bks&q="+q,target:"_blank",rel:"noopener"},"Google Knihy ↗"),
       h("a",{href:"https://www.goodreads.com/search?q="+q,target:"_blank",rel:"noopener"},"Goodreads ↗"))));
@@ -438,7 +440,7 @@ function openAdd(){
     const val=n=>String(F[n].value||"").trim();
     const row={id:slug(val("title")+"-"+(val("author").split(" ").pop()||"")),title:val("title"),author:val("author"),originalTitle:val("originalTitle"),year:val("year"),language:val("language"),
       genres:val("genres"),pages:val("pages"),publisher:val("publisher"),isbn:val("isbn").replace(/[^\dX]/gi,""),description:val("description"),status:"unknown",rating:"",case:val("case").toUpperCase(),
-      shelf:val("shelf"),coverUrl:val("coverUrl"),work:"",addedAt:new Date().toISOString().slice(0,10)};
+      shelf:val("shelf"),coverUrl:val("coverUrl"),work:"",addedAt:new Date().toISOString().slice(0,10),link:"https://www.databazeknih.cz/search?q="+encodeURIComponent(val("title")+" "+val("author").split(",")[0]),check:""};
     const line=COLS.map(c=>String(row[c]??"").replace(/[\t\r\n]+/g," ")).join("\t");
     out.replaceChildren(h("h3",{text:"Řádek pro tabulku"}),h("div",{class:"mono",text:line}),
       h("p",{class:"note",text:"Zkopírujte a vložte do první prázdné buňky ve sloupci „id“ v Google Tabulce. Údaje se rozdělí do sloupců samy."}),
