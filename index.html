@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Naše knihovna</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap">
+<style>
+:root{
+  --paper:#f4f6f2; --surface:#fff; --ink:#1b231f; --muted:#5a675f; --line:#d8ded7;
+  --accent:#1f5c46; --accent-ink:#fff; --accent-soft:#e3eee8; --flag:#b3412c; --star:#b8861b;
+  --shadow:0 1px 2px rgba(20,35,28,.08),0 6px 18px rgba(20,35,28,.08);
+  --f-display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --f-body:"Instrument Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-cover:"Fraunces",Georgia,"Times New Roman",serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#111613; --surface:#19201c; --ink:#e4ebe6; --muted:#97a59c; --line:#2a332e;
+  --accent:#74c7a2; --accent-ink:#0d1a14; --accent-soft:#1d2d25; --flag:#ec8a72; --star:#e2b44a;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.3); color-scheme:dark}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{padding-block:calc(22px + env(safe-area-inset-top,0px)) 6px}
+.brand{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand h1{font-family:var(--f-display);font-weight:700;font-size:clamp(26px,4vw,36px);letter-spacing:-.02em;margin:0;line-height:1.05}
+.count{color:var(--muted);font-variant-numeric:tabular-nums;margin-top:4px}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:8px 14px;font-weight:500;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.btn:hover{border-color:var(--muted)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--muted)}
+.btn[disabled]{opacity:.5;cursor:default}
+.bar{position:sticky;top:0;z-index:5;background:var(--paper);padding-block:12px 10px;border-bottom:1px solid var(--line)}
+.search input{width:100%;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:11px 14px;font-size:16px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.filters select{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:6px 8px;font-size:14px;max-width:100%}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;font-size:14px}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+@media (max-width:640px){
+  .filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px));padding-bottom:2px}
+  .filters::-webkit-scrollbar{display:none}
+  .filters .chips{flex-wrap:nowrap}
+  .filters>*{flex:0 0 auto}
+  .chip{white-space:nowrap}
+}
+main{padding-block:18px 60px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:22px 18px}
+@media (max-width:640px){.grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:18px 12px}}
+.card{display:flex;flex-direction:column;gap:8px;min-width:0}
+.card .open{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:8px;border-radius:6px}
+.card .open:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.meta-t{font-weight:600;font-size:14px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta-a{color:var(--muted);font-size:13px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-height:20px}
+.pill{font-size:11.5px;font-weight:600;border-radius:999px;padding:1px 8px;border:1px solid var(--line);color:var(--muted)}
+.pill.read{background:var(--accent-soft);border-color:transparent;color:var(--accent)}
+.pill.reading{border-color:var(--accent);color:var(--accent)}
+.stars{color:var(--star);font-size:13px;letter-spacing:1px}
+.cover{aspect-ratio:2/3;max-width:100%;border-radius:3px 6px 6px 3px;position:relative;overflow:hidden;box-shadow:var(--shadow);color:#f7f3ea;background:var(--c,#2f4858)}
+.cover::before{content:"";position:absolute;inset:0 auto 0 0;width:9px;background:linear-gradient(90deg,rgba(0,0,0,.28),rgba(255,255,255,.08) 60%,rgba(0,0,0,.12));z-index:2}
+.cover::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 2px,transparent 2px 4px)}
+.cover .ct{position:absolute;inset:14% 10% auto 16%;font-family:var(--f-cover);font-weight:600;font-size:clamp(13px,1.15vw + 6px,17px);line-height:1.15;text-wrap:balance;overflow-wrap:anywhere}
+.cover .ca{position:absolute;inset:auto 10% 9% 16%;font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.cover .rule{position:absolute;left:16%;right:10%;top:9%;height:1px;background:currentColor;opacity:.4}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.empty{border:1px dashed var(--line);border-radius:12px;padding:36px 20px;text-align:center;color:var(--muted)}
+.empty h2{font-family:var(--f-display);color:var(--ink);font-size:20px;margin:0 0 6px}
+.scrim{position:fixed;inset:0;background:rgba(10,16,13,.45);z-index:20;display:flex;justify-content:flex-end}
+.sheet{background:var(--paper);width:min(620px,100%);height:100%;overflow-y:auto;padding:calc(env(safe-area-inset-top,0px) + 18px) max(20px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 40px) 20px;box-shadow:var(--shadow)}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px}
+.detail{display:grid;grid-template-columns:150px 1fr;gap:20px}
+@media (max-width:520px){.detail{grid-template-columns:110px 1fr;gap:14px}}
+.detail h2,.sheet h2{font-family:var(--f-display);font-size:24px;line-height:1.15;margin:0 0 4px;text-wrap:balance}
+.au{color:var(--muted);margin:0 0 10px}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:14px;margin:0}
+.facts dt{color:var(--muted)}
+.facts dd{margin:0;font-variant-numeric:tabular-nums;min-width:0;overflow-wrap:anywhere}
+.section{margin-top:22px}
+.section h3{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 8px;font-weight:600}
+.desc{margin:0;max-width:62ch}
+.mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:12px}
+.mini .meta-t{font-size:12.5px}
+.links{display:flex;gap:14px;flex-wrap:wrap}
+.links a{color:var(--accent);font-weight:500}
+.note{font-size:13px;color:var(--muted)}
+.copybox{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:10px}
+.copybox p{margin:0 0 8px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;word-break:break-all;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px}
+form.edit{display:grid;gap:12px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:480px){.f2{grid-template-columns:1fr}}
+label.fld{display:grid;gap:4px;font-size:13px;color:var(--muted);min-width:0}
+label.fld input,label.fld textarea,label.fld select{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:9px 11px;font-size:15px;width:100%}
+textarea{min-height:90px;resize:vertical}
+.drop{border:1px dashed var(--muted);border-radius:12px;padding:18px;display:grid;gap:10px}
+.inline{display:flex;gap:8px}
+.inline input{flex:1;min-width:0;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:9px 11px;font-size:15px}
+.status{font-size:14px;color:var(--muted);min-height:20px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 20px);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:10px;z-index:40;max-width:calc(100% - 32px);box-shadow:var(--shadow)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+video#cam{width:100%;border-radius:10px;background:#000}
+@media (prefers-reduced-motion:no-preference){.sheet{animation:slide .22s ease-out}@keyframes slide{from{transform:translateX(24px);opacity:.6}}}
+</style>
+</head>
+<body>
+<header class="top wrap">
+  <div class="brand">
+    <div>
+      <h1 id="title">Naše knihovna</h1>
+      <div class="count" id="count">Načítám katalog…</div>
+    </div>
+    <div><button class="btn primary" id="btnAdd" hidden>+ Přidat knihu</button></div>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="search">
+      <label class="sr" for="q">Hledat</label>
+      <input id="q" type="search" placeholder="Název, autor, žánr, kus popisu…" autocomplete="off">
+    </div>
+    <div class="filters">
+      <div class="chips" id="statusChips" role="group" aria-label="Stav"></div>
+      <label class="sr" for="fGenre">Žánr</label><select id="fGenre"></select>
+      <label class="sr" for="fLang">Jazyk</label><select id="fLang"></select>
+      <label class="sr" for="fLen">Délka</label>
+      <select id="fLen">
+        <option value="">Jakákoli délka</option>
+        <option value="s">Krátké (do 200 s.)</option>
+        <option value="m">Střední (200–400 s.)</option>
+        <option value="l">Dlouhé (nad 400 s.)</option>
+      </select>
+      <label class="sr" for="fCase">Regál</label><select id="fCase"></select>
+      <label class="sr" for="fSort">Řazení</label>
+      <select id="fSort">
+        <option value="title">Řadit: název</option>
+        <option value="author">Řadit: autor</option>
+        <option value="rating">Řadit: hodnocení</option>
+        <option value="added">Řadit: naposledy přidané</option>
+        <option value="year">Řadit: rok vydání</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div id="grid" class="grid"></div>
+  <div id="empty" class="empty" hidden></div>
+</main>
+<div id="toast" class="toast" role="status" hidden></div>
+
+<script>
+"use strict";
+/* ============ NASTAVENÍ ============
+   csv:        odkud se čtou knihy. Zpočátku soubor books.csv ve stejné složce.
+               Po přechodu na Google Tabulku sem vložte odkaz „Publikovat na webu → CSV“.
+   ownerEmail: e-mail, na který přijdou žádosti o půjčení (nechte prázdné, pokud nechcete).
+   ownerName:  jak se majitelé podepisují v textu žádosti.
+   sheetUrl:   odkaz na Google Tabulku (zobrazí se v režimu správy).
+   ================================== */
+const CONFIG = {
+  title: "Naše knihovna",
+  csv: "books.csv",
+  ownerEmail: "",
+  sheetUrl: ""
+};
+
+const STATUS = [["unknown","Neznámý"],["unread","Nepřečteno"],["reading","Čtu"],["read","Přečteno"],["abandoned","Odloženo"]];
+const STATUS_LABEL = Object.fromEntries(STATUS);
+const STATUS_ALIAS = {"neznámý":"unknown","neznamy":"unknown","nepřečteno":"unread","neprecteno":"unread","čtu":"reading","ctu":"reading","přečteno":"read","precteno":"read","odloženo":"abandoned","odlozeno":"abandoned"};
+const COLS = ["id","title","author","originalTitle","year","language","genres","pages","publisher","isbn","description","status","rating","case","shelf","coverUrl","work","addedAt"];
+const CLOTH = ["#2f4858","#5b3a29","#1f5c46","#6b2d3c","#3d3b6b","#7a5c1e","#2e5e6e","#4a4a48","#8a3b2a","#355c3a","#5a2f55","#24425e"];
+
+const S = {books:[], byId:new Map(), loaded:false, admin:new URLSearchParams(location.search).has("sprava"), openId:null,
+  f:{q:"",status:"all",genre:"",lang:"",len:"",kase:"",sort:"title"}};
+
+const $ = s => document.querySelector(s);
+function h(tag, attrs, ...kids){
+  const el=document.createElement(tag);
+  if(attrs) for(const [k,v] of Object.entries(attrs)){
+    if(v==null||v===false) continue;
+    if(k==="class") el.className=v;
+    else if(k.startsWith("on")) el.addEventListener(k.slice(2),v);
+    else if(k==="text") el.textContent=v;
+    else el.setAttribute(k, v===true?"":v);
+  }
+  for(const k of kids.flat()){ if(k==null||k===false) continue; el.append(k instanceof Node?k:document.createTextNode(String(k))); }
+  return el;
+}
+const norm = s => String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().trim();
+const surname = a => { const p=String(a||"").trim().split(/\s+/); return p[p.length-1]||""; };
+const coll = new Intl.Collator("cs");
+function hash(s){let x=0;for(const c of String(s)) x=(x*31+c.charCodeAt(0))|0;return Math.abs(x);}
+const workKey = b => b.work || (norm(b.author)+"|"+norm(b.originalTitle||b.title));
+const lenBucket = p => !p?"":p<200?"s":p<=400?"m":"l";
+const safeUrl = u => /^https:\/\//i.test(u||"") ? u : null;
+const stars = n => n? "★".repeat(n)+"☆".repeat(5-n):"";
+const plural = (n,a,b,c)=> n===1?a:n<5?b:c;
+let toastT;
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.hidden=false; clearTimeout(toastT); toastT=setTimeout(()=>t.hidden=true,3800); }
+const loc = b => b.case ? "Regál "+b.case+(b.shelf?" · police "+b.shelf:"") : "";
+
+/* ---------- CSV ---------- */
+function parseCSV(text){
+  text=text.replace(/^﻿/,"");
+  const rows=[]; let r=[], f="", q=false;
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(q){ if(c==='"'){ if(text[i+1]==='"'){f+='"';i++;} else q=false; } else f+=c; }
+    else if(c==='"') q=true;
+    else if(c===","){ r.push(f); f=""; }
+    else if(c==="\n"||c==="\r"){ if(c==="\r"&&text[i+1]==="\n") i++; r.push(f); f=""; rows.push(r); r=[]; }
+    else f+=c;
+  }
+  if(f!==""||r.length){ r.push(f); rows.push(r); }
+  return rows.filter(r=>r.some(x=>x.trim()!==""));
+}
+function toBooks(rows){
+  if(!rows.length) return [];
+  const head=rows[0].map(x=>x.trim());
+  const idx=Object.fromEntries(head.map((n,i)=>[n,i]));
+  const out=[];
+  rows.slice(1).forEach((r,n)=>{
+    const g=k=>idx[k]==null?"":String(r[idx[k]]??"").trim();
+    const title=g("title"); if(!title) return;
+    let st=g("status").toLowerCase(); st=STATUS_ALIAS[st]||st; if(!STATUS_LABEL[st]) st="unknown";
+    const num=k=>{const v=parseInt(g(k),10);return Number.isFinite(v)&&v>0?v:null;};
+    out.push({
+      id:g("id")||("r"+(n+2)), title, author:g("author"), originalTitle:g("originalTitle"),
+      year:num("year"), language:g("language"), genres:g("genres").split(/[;|]/).map(s=>s.trim()).filter(Boolean),
+      pages:num("pages"), publisher:g("publisher"), isbn:g("isbn").replace(/[^\dX]/gi,""), description:g("description"),
+      status:st, rating:Math.min(5,num("rating")||0), case:g("case").toUpperCase(), shelf:num("shelf"),
+      coverUrl:safeUrl(g("coverUrl")), work:g("work"), addedAt:g("addedAt")
+    });
+  });
+  return out;
+}
+async function load(){
+  const url=CONFIG.csv+(CONFIG.csv.includes("?")?"&":"?")+"_="+Math.floor(Date.now()/60000);
+  const res=await fetch(url); if(!res.ok) throw new Error(res.status);
+  S.books=toBooks(parseCSV(await res.text()));
+  S.byId=new Map(S.books.map(b=>[b.id,b]));
+}
+
+/* ---------- cover ---------- */
+function cover(b){
+  const c=h("div",{class:"cover","aria-hidden":"true"});
+  c.style.setProperty("--c", CLOTH[hash(b.title+b.author)%CLOTH.length]);
+  c.append(h("div",{class:"rule"}),h("div",{class:"ct",text:b.title}),h("div",{class:"ca",text:b.author||""}));
+  const src=b.coverUrl || (b.isbn? `https://covers.openlibrary.org/b/isbn/${b.isbn}-M.jpg?default=false` : null);
+  if(src){
+    const img=h("img",{src,alt:"",loading:"lazy",referrerpolicy:"no-referrer"});
+    img.onerror=()=>img.remove();
+    img.onload=()=>{ if(img.naturalWidth<30) img.remove(); };
+    c.append(img);
+  }
+  return c;
+}
+
+/* ---------- filtering & rendering ---------- */
+function matches(b){
+  const f=S.f;
+  if(f.status!=="all" && b.status!==f.status) return false;
+  if(f.genre && !b.genres.includes(f.genre)) return false;
+  if(f.lang && b.language!==f.lang) return false;
+  if(f.len && lenBucket(b.pages)!==f.len) return false;
+  if(f.kase && b.case!==f.kase) return false;
+  if(f.q){
+    const hay=norm([b.title,b.originalTitle,b.author,b.genres.join(" "),b.language,b.publisher,b.description,b.isbn].join(" "));
+    for(const w of norm(f.q).split(/\s+/)) if(w && !hay.includes(w)) return false;
+  }
+  return true;
+}
+function sorted(list){
+  const s=S.f.sort;
+  return list.sort((a,b)=>{
+    if(s==="author") return coll.compare(surname(a.author),surname(b.author))||coll.compare(a.title,b.title);
+    if(s==="rating") return (b.rating||0)-(a.rating||0)||coll.compare(a.title,b.title);
+    if(s==="added") return String(b.addedAt||"").localeCompare(String(a.addedAt||""))||coll.compare(a.title,b.title);
+    if(s==="year") return (a.year||9999)-(b.year||9999);
+    return coll.compare(a.title,b.title);
+  });
+}
+function card(b, small){
+  const el=h("article",{class:"card"},
+    h("button",{class:"open",type:"button",onclick:()=>openBook(b.id),"aria-label":b.title+", "+(b.author||"")},
+      cover(b), h("div",{class:"meta-t",text:b.title}), h("div",{class:"meta-a",text:b.author||""})));
+  if(!small) el.append(h("div",{class:"row"},
+    b.status!=="unknown"?h("span",{class:"pill "+b.status,text:STATUS_LABEL[b.status]}):null,
+    b.rating?h("span",{class:"stars","aria-label":b.rating+" z 5",text:"★".repeat(b.rating)}):null));
+  return el;
+}
+function renderControls(){
+  const uniq=(fn)=>[...new Set(S.books.flatMap(fn).filter(Boolean))].sort(coll.compare);
+  const sel=(id,first,vals,cur,fmt=v=>v)=>$(id).replaceChildren(h("option",{value:""},first),...vals.map(v=>h("option",{value:v,selected:v===cur},fmt(v))));
+  sel("#fGenre","Všechny žánry",uniq(b=>b.genres),S.f.genre);
+  sel("#fLang","Všechny jazyky",uniq(b=>[b.language]),S.f.lang);
+  sel("#fCase","Všechny regály",uniq(b=>[b.case]),S.f.kase,v=>"Regál "+v);
+  const chips=$("#statusChips"); chips.replaceChildren();
+  for(const [k,l] of [["all","Vše"],...STATUS])
+    chips.append(h("button",{class:"chip",type:"button","aria-pressed":String(S.f.status===k),onclick:()=>{S.f.status=k;renderControls();renderGrid();}},l));
+}
+function renderGrid(){
+  const all=S.books, list=sorted(all.filter(matches));
+  $("#count").textContent = !S.loaded ? "Načítám katalog…" :
+    all.length ? `${all.length} ${plural(all.length,"kniha","knihy","knih")} · ${all.filter(b=>b.status==="read").length} přečteno`+(list.length!==all.length?` · zobrazeno ${list.length}`:"") : "Zatím žádné knihy";
+  $("#grid").replaceChildren(...list.map(b=>card(b)));
+  const e=$("#empty");
+  if(S.loaded && !all.length){ e.replaceChildren(h("h2",{text:"Knihovna je zatím prázdná"}),h("p",{text:"Přidejte první řádek do tabulky."})); e.hidden=false; }
+  else if(S.loaded && !list.length){ e.replaceChildren(h("h2",{text:"Nic neodpovídá"}),h("p",{text:"Zkuste jiné slovo nebo zrušte filtry."})); e.hidden=false; }
+  else e.hidden=true;
+}
+
+/* ---------- detail ---------- */
+let scrim=null;
+function closeSheet(){ if(scrim){scrim.remove();scrim=null;} S.openId=null; document.body.style.overflow=""; try{ if(location.hash) history.replaceState(null,"",location.pathname+location.search);}catch{} }
+function sheet(label, ...content){
+  closeSheet();
+  scrim=h("div",{class:"scrim",onclick:e=>{if(e.target===scrim) closeSheet();}});
+  const sh=h("div",{class:"sheet",role:"dialog","aria-modal":"true","aria-label":label},
+    h("div",{class:"sheet-head"},h("span",{class:"note",text:label}),h("button",{class:"btn ghost",type:"button",onclick:closeSheet},"Zavřít ✕")),
+    ...content);
+  scrim.append(sh); document.body.append(scrim); document.body.style.overflow="hidden";
+  sh.querySelector("button")?.focus();
+}
+document.addEventListener("keydown",e=>{ if(e.key==="Escape" && scrim) closeSheet(); });
+
+function borrowText(b){ return `Ahoj, rád(a) bych si půjčil(a) knihu „${b.title}“${b.author?" ("+b.author+")":""}. Kdy by se to hodilo?`; }
+function openBook(id){
+  const b=S.byId.get(id); if(!b) return;
+  S.openId=id; try{ history.replaceState(null,"","#"+encodeURIComponent(id)); }catch{}
+  const facts=h("dl",{class:"facts"});
+  const add=(k,v)=>{ if(v!=null&&v!=="") facts.append(h("dt",{text:k}),h("dd",{text:String(v)})); };
+  if(b.originalTitle && norm(b.originalTitle)!==norm(b.title)) add("Originál",b.originalTitle);
+  add("Rok",b.year); add("Jazyk",b.language); add("Žánr",b.genres.join(", ")); add("Rozsah",b.pages?b.pages+" stran":"");
+  add("Vydal",b.publisher); add("ISBN",b.isbn); add("Umístění",loc(b)); add("Stav",STATUS_LABEL[b.status]); if(b.rating) add("Hodnocení",stars(b.rating));
+  const q=encodeURIComponent([b.title,b.author].filter(Boolean).join(" "));
+  const same=S.books.filter(x=>x.id!==b.id && b.author && norm(x.author)===norm(b.author));
+  const copies=same.filter(x=>workKey(x)===workKey(b)), byAuthor=same.filter(x=>workKey(x)!==workKey(b));
+  const body=h("div",{},
+    h("div",{class:"detail"},cover(b),h("div",{style:"min-width:0"},h("h2",{text:b.title}),h("p",{class:"au",text:b.author||"Neznámý autor"}),facts)),
+    h("div",{class:"section"},h("h3",{text:"O knize"}),b.description?h("p",{class:"desc",text:b.description}):h("p",{class:"note",text:"Popis zatím nemáme."})),
+    h("div",{class:"section"},h("h3",{text:"Najít na webu"}),h("div",{class:"links"},
+      h("a",{href:"https://www.databazeknih.cz/search?q="+q,target:"_blank",rel:"noopener"},"Databáze knih ↗"),
+      h("a",{href:"https://www.google.com/search?tbm=bks&q="+q,target:"_blank",rel:"noopener"},"Google Knihy ↗"),
+      h("a",{href:"https://www.goodreads.com/search?q="+q,target:"_blank",rel:"noopener"},"Goodreads ↗"))));
+  if(copies.length) body.append(h("div",{class:"section"},h("h3",{text:"Další výtisk"+(copies.length>1?"y":"")+" této knihy"}),h("div",{class:"mini"},...copies.map(x=>card(x,true)))));
+  if(byAuthor.length) body.append(h("div",{class:"section"},h("h3",{text:`Další ${byAuthor.length} ${plural(byAuthor.length,"kniha","knihy","knih")} od tohoto autora`}),h("div",{class:"mini"},...byAuthor.map(x=>card(x,true)))));
+
+  const txt=borrowText(b);
+  const actions=h("div",{class:"section"});
+  const box=h("div",{class:"copybox",hidden:true},h("p",{id:"btxt",text:txt}),
+    h("button",{class:"btn",type:"button",onclick:async e=>{ try{ await navigator.clipboard.writeText(txt); e.currentTarget.textContent="Zkopírováno"; }catch{ const r=document.createRange(); r.selectNodeContents($("#btxt")); const s=getSelection(); s.removeAllRanges(); s.addRange(r); } }},"Zkopírovat zprávu"),
+    h("p",{class:"note",style:"margin-top:8px",text:CONFIG.ownerEmail?`Pošlete ji na ${CONFIG.ownerEmail} nebo majitelům zprávou.`:"Pošlete ji majitelům e-mailem nebo zprávou."}));
+  if(CONFIG.ownerEmail){
+    actions.append(h("a",{class:"btn primary",href:`mailto:${CONFIG.ownerEmail}?subject=${encodeURIComponent("Půjčení knihy: "+b.title)}&body=${encodeURIComponent(txt)}`,onclick:()=>{box.hidden=false;}},"Chci si půjčit"));
+  } else actions.append(h("button",{class:"btn primary",type:"button",onclick:()=>{box.hidden=false;}},"Chci si půjčit"));
+  actions.append(box);
+  body.append(actions);
+  sheet("Kniha",body);
+}
+window.addEventListener("hashchange",()=>{ const id=decodeURIComponent(location.hash.slice(1)); if(id && S.byId.has(id) && S.openId!==id) openBook(id); });
+
+/* ---------- přidání knihy (správa) ---------- */
+function slug(s){ return norm(s).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40)||"kniha"; }
+async function lookup({isbn,title}){
+  // Open Library
+  try{
+    const u = isbn ? `https://openlibrary.org/search.json?isbn=${encodeURIComponent(isbn)}&limit=1&fields=title,author_name,first_publish_year,number_of_pages_median,subject,publisher,isbn,language`
+                   : `https://openlibrary.org/search.json?q=${encodeURIComponent(title)}&limit=1&fields=title,author_name,first_publish_year,number_of_pages_median,subject,publisher,isbn,language`;
+    const d=(await (await fetch(u)).json()).docs?.[0];
+    if(d) return {title:d.title,author:(d.author_name||[])[0],year:d.first_publish_year,pages:d.number_of_pages_median,genres:(d.subject||[]).slice(0,3),publisher:(d.publisher||[])[0],isbn:isbn||(d.isbn||[])[0],src:"Open Library"};
+  }catch{}
+  return null;
+}
+async function lookupGoogle({isbn,title}){
+  try{
+    const q=isbn?`isbn:${isbn}`:`intitle:${title}`;
+    const d=(await (await fetch(`https://www.googleapis.com/books/v1/volumes?q=${encodeURIComponent(q)}&maxResults=1&langRestrict=cs`)).json()).items?.[0]?.volumeInfo;
+    if(d){
+      const id=(d.industryIdentifiers||[]).find(x=>x.type==="ISBN_13")?.identifier||isbn;
+      return {title:d.title,author:(d.authors||[])[0],year:parseInt(d.publishedDate)||null,pages:d.pageCount,genres:(d.categories||[]).slice(0,3),publisher:d.publisher,isbn:id,description:d.description,language:d.language==="cs"?"čeština":d.language==="en"?"angličtina":d.language,coverUrl:safeUrl((d.imageLinks?.thumbnail||"").replace("http://","https://")),src:"Google Knihy"};
+    }
+  }catch{}
+  return null;
+}
+function openAdd(){
+  const F={};
+  const fld=(label,name,type="text",extra={})=>h("label",{class:"fld"},label,F[name]=h("input",{name,type,...extra}));
+  const status=h("div",{class:"status"});
+  const isbnIn=h("input",{type:"text",inputmode:"numeric",placeholder:"ISBN (978…)"});
+  const titleIn=h("input",{type:"text",placeholder:"nebo název a autor"});
+  const form=h("form",{class:"edit"},
+    h("div",{class:"f2"},fld("Název *","title","text",{required:true}),fld("Autor","author")),
+    h("div",{class:"f2"},fld("Původní název","originalTitle"),fld("Rok prvního vydání","year","number")),
+    h("div",{class:"f2"},fld("Jazyk výtisku","language","text",{value:"čeština"}),fld("Žánry (středník)","genres")),
+    h("div",{class:"f2"},fld("Počet stran","pages","number"),fld("Nakladatel","publisher")),
+    h("div",{class:"f2"},fld("ISBN","isbn"),h("div",{class:"f2"},fld("Regál","case","text",{maxlength:3}),fld("Police","shelf","number"))),
+    fld("Odkaz na obálku (https://…)","coverUrl","url"),
+    h("label",{class:"fld"},"Popis",F.description=h("textarea",{name:"description"})),
+    h("button",{class:"btn primary",type:"submit"},"Vytvořit řádek pro tabulku"));
+  const out=h("div",{class:"section",hidden:true});
+  async function run(){
+    const isbn=isbnIn.value.replace(/[^\dX]/gi,""), title=titleIn.value.trim();
+    if(!isbn&&!title){ isbnIn.focus(); return; }
+    status.textContent="Hledám…";
+    const a=await lookup({isbn,title}), g=await lookupGoogle({isbn:isbn||a?.isbn,title});
+    const d={...(a||{}),...Object.fromEntries(Object.entries(g||{}).filter(([,v])=>v))};
+    if(!a&&!g){ status.textContent="Nic jsem nenašel. Vyplňte údaje ručně."; if(isbn) F.isbn.value=isbn; return; }
+    for(const k of ["title","author","year","pages","publisher","isbn","description","coverUrl","language"]) if(d[k]&&!F[k].value||k==="language"&&d[k]) F[k].value=d[k];
+    if(d.genres?.length&&!F.genres.value) F.genres.value=d.genres.join(";");
+    status.textContent=`Nalezeno (${[a&&"Open Library",g&&"Google Knihy"].filter(Boolean).join(", ")}). Zkontrolujte a doplňte regál a police.`;
+  }
+  const camBtn=("BarcodeDetector" in window)?h("button",{class:"btn",type:"button",onclick:scan},"Skenovat čárový kód"):null;
+  let stream=null;
+  async function scan(){
+    const v=h("video",{id:"cam",playsinline:true,muted:true}); camBtn.after(v);
+    try{
+      stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}}); v.srcObject=stream; await v.play();
+      const det=new BarcodeDetector({formats:["ean_13","ean_8"]}); status.textContent="Namiřte na čárový kód na zadní straně knihy…";
+      const tick=async()=>{ if(!stream) return;
+        try{ const c=(await det.detect(v)).find(x=>/^(97[89])\d{10}$/.test(x.rawValue)); if(c){ stop(); v.remove(); isbnIn.value=c.rawValue; run(); return; } }catch{}
+        setTimeout(tick,300); };
+      tick();
+    }catch{ status.textContent="Kameru se nepodařilo spustit. Zadejte ISBN ručně."; v.remove(); }
+  }
+  function stop(){ stream?.getTracks().forEach(t=>t.stop()); stream=null; }
+  form.addEventListener("submit",e=>{
+    e.preventDefault();
+    const val=n=>String(F[n].value||"").trim();
+    const row={id:slug(val("title")+"-"+(val("author").split(" ").pop()||"")),title:val("title"),author:val("author"),originalTitle:val("originalTitle"),year:val("year"),language:val("language"),
+      genres:val("genres"),pages:val("pages"),publisher:val("publisher"),isbn:val("isbn").replace(/[^\dX]/gi,""),description:val("description"),status:"unknown",rating:"",case:val("case").toUpperCase(),
+      shelf:val("shelf"),coverUrl:val("coverUrl"),work:"",addedAt:new Date().toISOString().slice(0,10)};
+    const line=COLS.map(c=>String(row[c]??"").replace(/[\t\r\n]+/g," ")).join("\t");
+    out.replaceChildren(h("h3",{text:"Řádek pro tabulku"}),h("div",{class:"mono",text:line}),
+      h("p",{class:"note",text:"Zkopírujte a vložte do první prázdné buňky ve sloupci „id“ v Google Tabulce. Údaje se rozdělí do sloupců samy."}),
+      h("div",{class:"row"},h("button",{class:"btn primary",type:"button",onclick:async e=>{ try{ await navigator.clipboard.writeText(line); e.currentTarget.textContent="Zkopírováno"; }catch{ toast("Označte text a zkopírujte ho ručně."); } }},"Zkopírovat řádek"),
+        CONFIG.sheetUrl?h("a",{class:"btn",href:CONFIG.sheetUrl,target:"_blank",rel:"noopener"},"Otevřít tabulku ↗"):null));
+    out.hidden=false;
+  });
+  sheet("Správa",h("h2",{text:"Přidat knihu"}),
+    h("div",{class:"drop"},isbnIn,titleIn,h("div",{class:"inline"},h("button",{class:"btn primary",type:"button",onclick:run},"Dohledat"),camBtn),status),
+    h("div",{class:"section"},form,out));
+  const old=closeSheet;
+}
+
+/* ---------- wiring ---------- */
+let qT;
+$("#q").addEventListener("input",e=>{ clearTimeout(qT); qT=setTimeout(()=>{ S.f.q=e.target.value; renderGrid(); },120); });
+for(const [id,key] of [["#fGenre","genre"],["#fLang","lang"],["#fLen","len"],["#fCase","kase"],["#fSort","sort"]])
+  $(id).addEventListener("change",e=>{ S.f[key]=e.target.value; renderGrid(); });
+if(S.admin){ $("#btnAdd").hidden=false; $("#btnAdd").onclick=openAdd; }
+document.title=CONFIG.title; $("#title").textContent=CONFIG.title;
+
+renderControls(); renderGrid();
+load().then(()=>{
+  S.loaded=true; renderControls(); renderGrid();
+  const id=decodeURIComponent(location.hash.slice(1)); if(id && S.byId.has(id)) openBook(id);
+}).catch(()=>{ S.loaded=true; $("#count").textContent="Katalog se nepodařilo načíst. Zkuste stránku obnovit."; renderGrid(); });
+</script>
+</body>
+</html>
