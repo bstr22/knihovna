@@ -166,6 +166,38 @@ textarea{min-height:90px;resize:vertical}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 video#cam{width:100%;border-radius:12px;background:#000}
 @media (prefers-reduced-motion:reduce){.wall.anim{transition:none}.spine.hl{animation:none}.spine{transition:none}}
+
+/* ===== room ===== */
+.stage{background:linear-gradient(#f6efe4 0,#f6efe4 62%,#e9dcc6 62%,#dcc9a8 100%)}
+.wall{gap:0;align-items:flex-end;padding:90px 70px 70px}
+.room-wall{display:flex;align-items:flex-end;position:relative;padding:0 8px 26px;border-bottom:26px solid #c39b6b}
+.room-wall::before{content:attr(data-name);position:absolute;left:0;right:0;top:-70px;text-align:center;font-family:var(--f-display);font-weight:800;font-size:44px;color:#8a6f4d}
+.door{width:240px;height:1180px;margin:0 40px;border:22px solid #fff;border-bottom:0;background:linear-gradient(90deg,#d8c3a0,#eadbc0);box-shadow:inset 0 0 30px rgba(60,40,10,.18);position:relative;align-self:flex-end;margin-bottom:26px}
+.door::after{content:"";position:absolute;right:26px;top:52%;width:22px;height:22px;border-radius:50%;background:#b08d57}
+.case{width:var(--cw);box-shadow:none;border-radius:0;padding:0 10px;background:transparent}
+.cell{height:240px;position:relative;background:#fff;padding:0 6px;border-left:8px solid #fff;border-right:8px solid #fff}
+.shelf{margin:0;padding:0;height:240px;background:linear-gradient(#dcdfe6 0,#eef0f4 26px,#f4f5f8);border-radius:0;border-left:8px solid #fff;border-right:8px solid #fff;border-bottom:16px solid #fff;box-shadow:0 0 0 1px #dfe1e7}
+.shelf::after{display:none}
+.shelf-no{width:20px;top:auto;height:26px;bottom:2px;font-size:13px;z-index:0}
+.books{height:224px;padding:0 6px 0 20px;gap:2px}
+.spine{transform-origin:bottom center}
+.spine.lean{transform:rotate(-9deg);margin-left:calc(var(--h) * .16)}
+.spine.out{z-index:3;transform:translateY(-14px) scale(1.14);box-shadow:0 0 0 3px #fff,0 0 0 7px var(--coral),0 14px 20px rgba(0,0,0,.3)}
+.decor{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-size:74px;letter-spacing:20px}
+.case-label{position:static;transform:none;display:block;width:100%;border-radius:14px 14px 0 0;font-size:40px;padding:6px 8px;box-shadow:none;overflow:hidden;text-overflow:ellipsis;background:#4dabf7;color:#fff}
+.case[data-c="1"] .case-label{background:#ff8fab}.case[data-c="2"] .case-label{background:#38d9a9;color:#08392c}.case[data-c="3"] .case-label{background:#ffd43b;color:#3a2f00}.case[data-c="4"] .case-label{background:#9775fa}
+.attic{height:240px;position:relative;display:flex;align-items:flex-end}
+.attic i{position:absolute;inset:0;background:#e4d6bf;clip-path:polygon(0 0,100% 0,100% var(--b),0 var(--a))}
+.attic .case-label{position:relative}
+.legend{right:12px}
+.lg{padding:6px 12px}
+.lg.dice{background:var(--coral);color:#fff}
+.peek{position:absolute;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));margin:0 auto;max-width:520px;background:#fff;border-radius:18px;box-shadow:0 10px 34px rgba(31,42,68,.3);padding:10px;display:grid;grid-template-columns:70px 1fr;gap:12px;z-index:6;animation:up .25s ease-out}
+.peek .cover{width:70px}.peek .cover .ct{font-size:10px}.peek .cover .ca{display:none}
+.peek .row{margin-top:8px;flex-wrap:nowrap}.peek .btn{padding:5px 12px}
+.has-peek .ctrl{bottom:150px}
+@keyframes up{from{transform:translateY(30px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.peek{animation:none}}
 </style>
 </head>
 <body>
@@ -220,7 +252,8 @@ video#cam{width:100%;border-radius:12px;background:#000}
         <button type="button" id="zOut" aria-label="Oddálit">−</button>
         <button type="button" id="zFit" class="fit" aria-label="Celá knihovna">⤢</button>
       </div>
-      <div class="hint" id="hint">Táhněte pro posun, kolečkem nebo dvěma prsty přibližte. Klepnutím na hřbet otevřete knihu.</div>
+      <div class="peek" id="peek" hidden></div>
+      <div class="hint" id="hint">Táhněte a přibližujte dvěma prsty. Klepnutím na knihu ji vytáhnete z police.</div>
     </div>
   </section>
   <section id="viewGrid" class="gut" hidden aria-label="Obálky">
@@ -239,11 +272,27 @@ video#cam{width:100%;border-radius:12px;background:#000}
              Když je null, regály se vezmou z tabulky podle písmen ve sloupci „case“.
    rows:     nejméně kolik polic má mít každý regál (0 = podle nejvyšší police v tabulce).
    ================================== */
-const CONFIG = { title:"Naše knihovna", csv:"books.csv", sheetUrl:"", layout:null, rows:0 };
+const CONFIG = { title:"Naše knihovna", csv:"books.csv", sheetUrl:"", rows:8, layout:[
+  {id:"L1",name:"Tělo a duše",wall:"L"},
+  {id:"L2",name:"Rodina a pohoda",wall:"L"},
+  {id:"R1",name:"Komiksy a móda",wall:"P"},
+  {id:"R2",name:"Bystré hlavy",wall:"P"},
+  {id:"R3",name:"Cesty a příběhy",wall:"P"},
+  {id:"R4",name:"Dobrodružství",wall:"P"},
+  {id:"S2",name:"Nové příběhy",wall:"P"},
+  {id:"S3",name:"Velké romány",wall:"P"},
+  {id:"S4",name:"Příběhy ze světa",wall:"P",slope:true},
+  {id:"S5",name:"Film a umění",wall:"P",slope:true},
+  {id:"S6",name:"Zelený koutek",wall:"P",slope:true},
+  {id:"S7",name:"Koníčky",wall:"P",slope:true,narrow:true}
+] };
+const COL=620, NARROW=380;
+const DECOR={"L1|7":"🧸 🚂 🪀 🧩"};
 
 const STATUS = [["unknown","Neznámý"],["unread","Nepřečteno"],["reading","Čtu"],["read","Přečteno"],["abandoned","Odloženo"]];
 const STATUS_LABEL = Object.fromEntries(STATUS);
 const STATUS_ALIAS = {"neznámý":"unknown","neznamy":"unknown","nepřečteno":"unread","neprecteno":"unread","čtu":"reading","ctu":"reading","přečteno":"read","precteno":"read","odloženo":"abandoned","odlozeno":"abandoned"};
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 const COLS = ["id","title","author","originalTitle","year","language","genres","pages","publisher","isbn","description","status","rating","case","shelf","coverUrl","work","addedAt","link","check","pos"];
 
 const S = { books:[], byId:new Map(), loaded:false, admin:new URLSearchParams(location.search).has("sprava"),
@@ -321,6 +370,8 @@ async function load(){
   const url=CONFIG.csv+(CONFIG.csv.includes("?")?"&":"?")+"_="+Math.floor(Date.now()/60000);
   const res=await fetch(url); if(!res.ok) throw new Error(res.status);
   S.books=toBooks(parseCSV(await res.text()));
+  const saved=store.get("kn-covers",{});
+  for(const b of S.books) for(const [k,v] of Object.entries(saved[b.id]||{})) if(!b[k]) b[k]=k==="coverUrl"?safeUrl(v):v;
   S.byId=new Map(S.books.map(b=>[b.id,b]));
 }
 
@@ -408,36 +459,86 @@ function buildShelves(){
   return cases;
 }
 
+function spineEl(b,scale){
+  const w=Math.max(9,Math.floor(spineW(b)*scale));
+  const sp=h("button",{class:"spine",type:"button","data-id":b.id,title:b.title+(b.author?" – "+b.author:""),"aria-label":b.title+(b.author?", "+b.author:""),onclick:()=>tapBook(b.id)},
+    h("span",{class:"st",text:b.title}),
+    w>=26&&b.author?h("span",{class:"sa ok",text:b.author}):null,
+    b.status==="read"?h("span",{class:"tick","aria-hidden":"true",text:"✓"}):null);
+  sp.style.setProperty("--w",w+"px"); sp.style.setProperty("--h",spineH(b)+"px"); sp.style.setProperty("--bg-s",bookColor(b));
+  S.spines.set(b.id,sp); return sp;
+}
 function renderWall(){
-  wall.replaceChildren(); S.spines=new Map();
+  wall.replaceChildren(); S.spines=new Map(); S.cases=new Map();
   const cases=buildShelves();
-  let cw=420;
-  for(const c of cases) for(const sh of c.shelves){
-    const w=sh.reduce((a,b)=>a+spineW(b)+2,0)+40+22;
-    cw=Math.max(cw,w);
-  }
-  wall.style.setProperty("--cw",cw+"px");
+  const sloped=cases.filter(c=>CONFIG.layout.find(l=>l.id===c.id)?.slope).map(c=>c.id);
+  const walls=new Map();
+  const wallEl=key=>{
+    if(!walls.has(key)){
+      if(walls.size) wall.append(h("div",{class:"door","aria-hidden":"true"}));
+      const el=h("div",{class:"room-wall","data-name":key==="L"?"Levá stěna":key==="P"?"Pravá stěna":"Ostatní"});
+      walls.set(key,el); wall.append(el);
+    }
+    return walls.get(key);
+  };
+  let n=0;
   for(const c of cases){
-    const el=h("section",{class:"case"},
-      h("button",{class:"case-label",type:"button",onclick:()=>zoomToEl(el)},c.name));
+    const lay=CONFIG.layout.find(l=>l.id===c.id)||{};
+    const width=lay.narrow?NARROW:COL;
+    const el=h("section",{class:"case","data-c":String(n++%5),"aria-label":c.name});
+    el.style.setProperty("--cw",width+"px");
+    const sign=h("button",{class:"case-label",type:"button",onclick:()=>zoomToEl(el)},c.name);
+    const slope=lay.slope&&!c.shelves[0].length;
+    if(!slope) el.append(sign);
     c.shelves.forEach((list,i)=>{
-      const books=h("div",{class:"books"});
-      for(const b of list){
-        const sp=h("button",{class:"spine",type:"button","data-id":b.id,title:b.title+(b.author?" – "+b.author:""),"aria-label":b.title+(b.author?", "+b.author:""),onclick:()=>openBook(b.id)},
-          h("span",{class:"st",text:b.title}),
-          spineW(b)>=26&&b.author?h("span",{class:"sa ok",text:b.author}):null,
-          b.status==="read"?h("span",{class:"tick","aria-hidden":"true",text:"✓"}):null);
-        sp.style.setProperty("--w",spineW(b)+"px"); sp.style.setProperty("--h",spineH(b)+"px"); sp.style.setProperty("--bg-s",bookColor(b));
-        S.spines.set(b.id,sp); books.append(sp);
+      if(slope&&i===0){
+        const k=sloped.indexOf(c.id), step=62/sloped.length, bg=h("i");
+        bg.style.setProperty("--a",(k*step)+"%"); bg.style.setProperty("--b",((k+1)*step)+"%");
+        el.append(h("div",{class:"attic"},bg,sign)); return;
       }
-      const shelf=h("div",{class:"shelf"},c.loose?null:h("button",{class:"shelf-no",type:"button",onclick:()=>zoomToEl(shelf),"aria-label":"Police "+(i+1)},String(i+1)),books);
+      const books=h("div",{class:"books"});
+      const natural=list.reduce((a,b)=>a+spineW(b),0), room=width-20-16-26-list.length*2;
+      const scale=natural>room?room/natural:1;
+      list.forEach(b=>books.append(spineEl(b,scale)));
+      if(list.length>1&&natural<room*.7) books.lastChild.classList.add("lean");
+      const deco=!list.length&&DECOR[c.id+"|"+(i+1)];
+      const shelf=h("div",{class:"shelf"},c.loose?null:h("button",{class:"shelf-no",type:"button",onclick:()=>zoomToEl(shelf),"aria-label":"Police "+(i+1)},String(i+1)),books,
+        deco?h("div",{class:"decor","aria-hidden":"true",text:deco}):null);
       el.append(shelf);
     });
-    wall.append(el);
+    S.cases.set(c.id,el);
+    wallEl(lay.wall||"X").append(el);
   }
   renderLegend();
   applyFilter();
-  if(!V.touched) requestAnimationFrame(fitAll);
+  if(!V.touched) requestAnimationFrame(startView);
+}
+/* vytažená knížka */
+function hidePeek(){ $("#peek").hidden=true; stage.classList.remove("has-peek"); wall.querySelectorAll(".spine.out,.spine.hl").forEach(x=>x.classList.remove("out","hl")); S.hl=null; }
+function renderPeek(id){
+  const b=S.byId.get(id), box=$("#peek"); if(!b) return;
+  const list=S.shelves.get(b.case+"|"+b.shelf)||[], i=list.findIndex(x=>x.id===id);
+  const step=d=>()=>{ const x=list[(i+d+list.length)%list.length]; highlight(x.id,true); };
+  box.replaceChildren(cover(b),h("div",{style:"min-width:0"},
+    h("div",{class:"meta-t",text:b.title}),h("div",{class:"meta-a",text:b.author||"Neznámý autor"}),
+    h("div",{class:"meta-a",text:whereText(b)}),
+    h("div",{class:"row"},
+      list.length>1?h("button",{class:"btn",type:"button","aria-label":"Knížka vlevo",onclick:step(-1)},"‹"):null,
+      list.length>1?h("button",{class:"btn",type:"button","aria-label":"Knížka vpravo",onclick:step(1)},"›"):null,
+      h("button",{class:"btn primary",type:"button",onclick:()=>openBook(id)},"Detail"),
+      h("button",{class:"btn ghost",type:"button","aria-label":"Vrátit do police",onclick:hidePeek},"✕"))));
+  box.hidden=false; stage.classList.add("has-peek"); hideHint();
+}
+function tapBook(id){
+  if(V.k<0.3){ const b=S.byId.get(id), el=S.cases.get(b.case); if(el){ zoomToEl(el); return; } }
+  highlight(id,true);
+}
+function surprise(){
+  const pool=S.books.filter(b=>S.spines.has(b.id)&&matches(b)&&b.status!=="read");
+  if(!pool.length){ toast("Nic k vylosování."); return; }
+  hidePeek(); fitAll(true);
+  const b=pool[Math.floor(Math.random()*pool.length)];
+  clearTimeout(surprise.t); surprise.t=setTimeout(()=>highlight(b.id,true),matchMedia("(prefers-reduced-motion:reduce)").matches?0:750);
 }
 function applyFilter(){
   const on=anyFilter();
@@ -445,13 +546,9 @@ function applyFilter(){
   if(S.hl) highlight(S.hl,false);
 }
 function renderLegend(){
-  const cnt=new Map();
-  for(const b of S.books){ const g=b.genres[0]; if(g) cnt.set(g,(cnt.get(g)||0)+1); }
-  const top=[...cnt.entries()].sort((a,b)=>b[1]-a[1]).slice(0,10).map(e=>e[0]);
-  $("#legend").replaceChildren(...top.map(g=>{
-    const b=h("button",{class:"lg",type:"button","aria-pressed":String(S.f.genre===g),onclick:()=>{ S.f.genre=S.f.genre===g?"":g; renderControls(); renderAll(); }},h("i",{style:`--c:hsl(${genreHue(g)} 78% 66%)`}),g);
-    return b;
-  }));
+  const btn=(label,fn,cls)=>h("button",{class:"lg"+(cls?" "+cls:""),type:"button",onclick:fn},label);
+  $("#legend").replaceChildren(btn("🎲 Překvap mě",surprise,"dice"),btn("Celá knihovna",()=>{V.touched=false;hidePeek();fitAll(true);}),
+    ...CONFIG.layout.filter(c=>S.cases?.has(c.id)).map(c=>btn(c.name,()=>{hidePeek();zoomToEl(S.cases.get(c.id));})));
 }
 
 /* camera */
@@ -460,7 +557,7 @@ function applyT(){
   stage.classList.toggle("z-close",V.k>=2.2);
   stage.classList.toggle("z-far",V.k<0.55);
 }
-function limits(){ return {min:Math.max(V.fit*0.9,0.05),max:8}; }
+function limits(){ return {min:Math.max(V.fit*0.9,0.03),max:8}; }
 function keepInView(){
   const sw=stage.clientWidth, sh=stage.clientHeight, ww=wall.offsetWidth*V.k, wh=wall.offsetHeight*V.k, m=90;
   V.x=clamp(V.x,-(ww-m),sw-m); V.y=clamp(V.y,-(wh-m),sh-m);
@@ -491,17 +588,22 @@ function fitRect(r,pad=40,minK=0){
   const k=Math.max(minK,Math.min((sw-pad*2)/r.w,(sh-pad*2)/r.h));
   setCam(sw/2-(r.x+r.w/2)*k, sh/2-(r.y+r.h/2)*k, k, true);
 }
-function zoomToEl(el){ V.touched=true; hideHint(); fitRect(rectIn(el),30); }
+function startView(){
+  fitAll();
+  const first=wall.querySelector(".room-wall");
+  if(stage.clientWidth<700&&first){ const r=rectIn(first), k=(stage.clientWidth-20)/r.w; setCam(10-r.x*k, 56-r.y*k, k, false); }
+}
+function zoomToEl(el){ V.touched=true; hideHint(); const r=rectIn(el), sw=stage.clientWidth, sh=stage.clientHeight, k=Math.min((sw-20)/r.w,(sh-70)/r.h); setCam(sw/2-(r.x+r.w/2)*k, 56+(sh-66)/2-(r.y+r.h/2)*k, k, true); }
 function highlight(id,fly=true){
   S.hl=id;
-  for(const sp of wall.querySelectorAll(".spine.hl")) sp.classList.remove("hl");
+  wall.querySelectorAll(".spine.hl,.spine.out").forEach(x=>x.classList.remove("hl","out"));
   const sp=S.spines.get(id); if(!sp) return;
-  sp.classList.add("hl");
+  sp.classList.add("out");
   if(fly){
-    V.touched=true; hideHint();
+    V.touched=true; renderPeek(id);
     const r=rectIn(sp), sw=stage.clientWidth, sh=stage.clientHeight;
-    const k=clamp(Math.max(2.5,Math.min(3.6,sw/(r.w*10))),limits().min,limits().max);
-    setCam(sw/2-(r.x+r.w/2)*k, sh/2-(r.y+r.h/2)*k, k, true);
+    const k=clamp(Math.min(1.5,(sh*.5)/240),limits().min,limits().max);
+    setCam(sw/2-(r.x+r.w/2)*k, sh*.4-(r.y+r.h/2)*k, k, true);
   }
 }
 function hideHint(){ $("#hint").hidden=true; }
@@ -509,7 +611,7 @@ function hideHint(){ $("#hint").hidden=true; }
 /* gestures */
 const ptrs=new Map(); let travel=0, suppress=false;
 stage.addEventListener("pointerdown",e=>{
-  if(e.target.closest(".ctrl,.legend")) return;
+  if(e.target.closest(".ctrl,.legend,.peek")) return;
   ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY}); travel=0; suppress=false; stage.classList.add("grab"); wall.classList.remove("anim");
 });
 window.addEventListener("pointermove",e=>{
@@ -529,11 +631,11 @@ window.addEventListener("pointermove",e=>{
 for(const t of ["pointerup","pointercancel"]) window.addEventListener(t,e=>{ ptrs.delete(e.pointerId); if(!ptrs.size) stage.classList.remove("grab"); });
 stage.addEventListener("click",e=>{ if(suppress){ e.stopPropagation(); e.preventDefault(); suppress=false; } },true);
 stage.addEventListener("wheel",e=>{ e.preventDefault(); V.touched=true; hideHint(); zoomAt(e.clientX,e.clientY,Math.exp(-e.deltaY*(e.ctrlKey?0.012:0.0017))); },{passive:false});
-stage.addEventListener("dblclick",e=>{ if(e.target.closest(".ctrl,.legend")) return; V.touched=true; hideHint(); zoomAt(e.clientX,e.clientY,2,true); });
+stage.addEventListener("dblclick",e=>{ if(e.target.closest(".ctrl,.legend,.peek,.spine")) return; V.touched=true; hideHint(); zoomAt(e.clientX,e.clientY,2,true); });
 $("#zIn").onclick=()=>{ V.touched=true; const r=stage.getBoundingClientRect(); zoomAt(r.left+r.width/2,r.top+r.height/2,1.6,true); };
 $("#zOut").onclick=()=>{ V.touched=true; const r=stage.getBoundingClientRect(); zoomAt(r.left+r.width/2,r.top+r.height/2,1/1.6,true); };
-$("#zFit").onclick=()=>{ V.touched=false; S.hl=null; applyFilter(); wall.querySelectorAll(".spine.hl").forEach(s=>s.classList.remove("hl")); fitAll(true); };
-window.addEventListener("resize",()=>{ if(S.view==="wall"){ if(!V.touched) fitAll(); else keepInView(), applyT(); } });
+$("#zFit").onclick=()=>{ V.touched=false; hidePeek(); fitAll(true); };
+window.addEventListener("resize",()=>{ if(S.view==="wall"){ if(!V.touched) startView(); else keepInView(), applyT(); } });
 
 /* ================= GRID ================= */
 function card(b, small){
@@ -576,7 +678,7 @@ function setView(v){
   S.view=v;
   $("#viewWall").hidden=v!=="wall"; $("#viewGrid").hidden=v!=="grid";
   $("#tabWall").setAttribute("aria-pressed",String(v==="wall")); $("#tabGrid").setAttribute("aria-pressed",String(v==="grid"));
-  if(v==="wall"){ requestAnimationFrame(()=>{ if(!V.touched) fitAll(); else { keepInView(); applyT(); } applyFilter(); renderLegend(); }); }
+  if(v==="wall"){ requestAnimationFrame(()=>{ if(!V.touched) startView(); else { keepInView(); applyT(); } applyFilter(); renderLegend(); }); }
   else renderGrid();
   renderCount();
 }
@@ -600,8 +702,8 @@ document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&scrim) closeSheet(
 function whereText(b){
   if(!b.case||!b.shelf) return "";
   const list=S.shelves.get(b.case+"|"+b.shelf)||[]; const i=list.findIndex(x=>x.id===b.id);
-  const name=CONFIG.layout?.find(c=>c.id===b.case)?.name||"Regál "+b.case;
-  return `${name} · police ${b.shelf}`+(i>=0?` · ${i+1}. zleva`:"");
+  const name=CONFIG.layout.find(c=>c.id===b.case)?.name||"Regál "+b.case;
+  return `${name} (${b.case}) · police ${b.shelf}`+(i>=0?` · ${i+1}. zleva`:"");
 }
 function showInShelf(id){
   closeSheet(); setView("wall");
@@ -722,78 +824,78 @@ function openAdd(){
 /* ================= správa: obálky a údaje z Google Knih ================= */
 function simTokens(s){ return new Set(norm(s).split(/[^a-z0-9]+/).filter(w=>w.length>1)); }
 function dice(a,b){ const A=simTokens(a),B=simTokens(b); if(!A.size||!B.size) return 0; let n=0; for(const w of A) if(B.has(w)) n++; return 2*n/(A.size+B.size); }
-async function gbSearch(q,lang){
-  const u=`https://www.googleapis.com/books/v1/volumes?q=${encodeURIComponent(q)}&maxResults=6&printType=books${lang?"&langRestrict="+lang:""}`;
-  const r=await fetch(u); if(r.status===429) throw new Error("limit"); if(!r.ok) throw new Error("http "+r.status);
+async function gbSearch(q,lang,key){
+  const u=`https://www.googleapis.com/books/v1/volumes?q=${encodeURIComponent(q)}&maxResults=6&printType=books${lang?"&langRestrict="+lang:""}&key=${encodeURIComponent(key)}`;
+  const r=await fetch(u); if(r.status===429||r.status===403) throw new Error("limit"); if(!r.ok) throw new Error("klic");
   return (await r.json()).items||[];
 }
 function pickBest(b,items){
   const want=b.title.replace(/\(.*?\)/g,"").trim(), sn=norm(surname((b.author||"").split(",")[0]));
   let best=null;
-  for(const it of items){
-    const v=it.volumeInfo||{}; const t=[v.title,v.subtitle].filter(Boolean).join(" ");
-    const s=dice(want,t), aok=sn&&(v.authors||[]).some(a=>norm(a).includes(sn));
-    const score=Math.min(1,s*0.8+(aok?0.2:0)+(b.author?0:0.2*s));
-    if(!best||score>best.score) best={score,v,t};
+  for(const v of items){
+    const s=Math.max(dice(want,v.title),dice(want,[v.title,v.subtitle].filter(Boolean).join(" ")));
+    const aok=sn&&(v.authors||[]).some(a=>norm(a).includes(sn));
+    const score=b.author?s*0.75+(aok?0.25:0):s*0.9;
+    if(v.cover&&(!best||score>best.score)) best={score,...v};
   }
-  return best;
+  return best&&best.score>=0.7?best:null;
 }
-async function findFor(b){
+async function findGB(b,key){
   const title=b.title.replace(/\(.*?\)/g,"").trim(), sn=surname((b.author||"").split(",")[0]);
   const q=`intitle:${title}`+(sn?` inauthor:${sn}`:"");
-  let items=await gbSearch(q,"cs"); if(!items.length) items=await gbSearch(q,"");
-  const best=pickBest(b,items); if(!best) return null;
-  const v=best.v;
-  return {score:best.score,matched:`${best.t}${v.authors?" – "+v.authors.join(", "):""}`,cover:gbCover(v),
-    isbn:(v.industryIdentifiers||[]).find(x=>x.type==="ISBN_13")?.identifier||"",pages:v.pageCount||null,
-    year:parseInt(v.publishedDate)||null,publisher:v.publisher||"",desc:v.language==="cs"?(v.description||""):""};
+  let it=await gbSearch(q,"cs",key); if(!it.length) it=await gbSearch(q,"",key);
+  return pickBest(b,it.map(x=>{const v=x.volumeInfo||{}; return {title:v.title,subtitle:v.subtitle,authors:v.authors,cover:gbCover(v),
+    isbn:(v.industryIdentifiers||[]).find(y=>y.type==="ISBN_13")?.identifier||"",pages:v.pageCount||null,year:parseInt(v.publishedDate)||null,publisher:v.publisher||"",description:v.language==="cs"?(v.description||""):""};}));
 }
+async function findOL(b){
+  const title=b.title.replace(/\(.*?\)/g,"").trim();
+  const r=await fetch(`https://openlibrary.org/search.json?title=${encodeURIComponent(title)}&limit=8&fields=title,author_name,cover_i`);
+  if(!r.ok) throw new Error("ol");
+  return pickBest(b,((await r.json()).docs||[]).map(d=>({title:d.title,authors:d.author_name,cover:d.cover_i?`https://covers.openlibrary.org/b/id/${d.cover_i}-M.jpg`:null})));
+}
+let finding=false;
 function openEnrich(){
-  const todo=S.books.filter(b=>!b.coverUrl);
-  const R=[]; let running=false;
-  const prog=h("p",{class:"note"}), list=h("div",{class:"enr"}), actions=h("div",{class:"inline",style:"margin-top:12px",hidden:true});
-  const go=h("button",{class:"btn primary",type:"button"},`Hledat u ${todo.length} knih`);
+  const tried=new Set(store.get("kn-tried",[]));
+  const keyIn=h("input",{type:"text",placeholder:"Klíč Google Books (nepovinné)",value:store.get("kn-key",""),style:"flex:1;border:2px solid var(--line);border-radius:10px;padding:8px 10px"});
+  const prog=h("p",{class:"note"}), list=h("div",{class:"enr"});
+  const count=()=>`S obálkou: ${S.books.filter(b=>b.coverUrl).length} z ${S.books.length}.`;
+  prog.textContent=count();
+  const go=h("button",{class:"btn primary",type:"button"},"Hledat obálky");
+  const again=h("button",{class:"btn",type:"button",onclick:()=>{tried.clear(); store.set("kn-tried",[]); toast("Nenalezené knihy se zkusí znovu.");}},"Zkusit znovu nenalezené");
   go.onclick=async()=>{
-    if(running) return; running=true; go.disabled=true;
-    let i=0;
-    for(const b of todo){
-      i++; prog.textContent=`Hledám ${i} z ${todo.length}: ${b.title}`;
-      let rec=null, err="";
-      try{ rec=await findFor(b); }catch(e){ err=e.message==="limit"?"Google Knihy chtějí chvíli počkat. Zkuste to později.":"Nepodařilo se spojit."; }
-      const ok=!!rec && rec.score>=0.6;
-      const cb=h("input",{type:"checkbox",checked:ok,disabled:!rec,"aria-label":"Použít"});
-      const thumb=rec?.cover?h("img",{src:rec.cover,alt:"",referrerpolicy:"no-referrer"}):h("div",{class:"ph"});
-      list.append(h("label",{class:"er"},cb,thumb,h("span",{},h("strong",{text:b.title}),h("small",{text:rec?`nalezeno: ${rec.matched} (shoda ${Math.round(rec.score*100)} %)`:(err||"nenalezeno")}))));
-      R.push({b,rec,cb});
-      if(err==="Google Knihy chtějí chvíli počkat. Zkuste to později.") break;
-      await new Promise(r=>setTimeout(r,350));
+    if(finding){ finding=false; return; }
+    let key=keyIn.value.trim(); store.set("kn-key",key);
+    finding=true; go.textContent="Zastavit";
+    const todo=S.books.filter(b=>!b.coverUrl&&!tried.has(b.id+(key?"|g":"")));
+    let found=0, errors=0, note="";
+    for(let i=0;i<todo.length&&finding&&go.isConnected;i++){
+      const b=todo[i]; prog.textContent=`Hledám ${i+1} z ${todo.length}, nalezeno ${found}: ${b.title}`;
+      let rec=null;
+      try{
+        if(key){ try{ rec=await findGB(b,key); }catch(e){ key=""; note=e.message==="limit"?"Denní limit Google je vyčerpaný, pokračuje se jen přes Open Library.":"Google klíč nefunguje, pokračuje se jen přes Open Library."; toast(note); } }
+        if(!rec) rec=await findOL(b);
+        errors=0; tried.add(b.id+(key?"|g":""));
+      }catch{ if(++errors>=5){ note="Nepodařilo se spojit. Zkuste to později."; break; } await new Promise(r=>setTimeout(r,3000)); continue; }
+      if(rec){
+        found++;
+        const add={coverUrl:safeUrl(rec.cover)}; for(const k of ["isbn","pages","year","publisher","description"]) if(rec[k]&&!b[k]) add[k]=rec[k];
+        Object.assign(b,add);
+        const saved=store.get("kn-covers",{}); saved[b.id]=add; store.set("kn-covers",saved);
+        list.prepend(h("div",{class:"er"},h("span"),h("img",{src:add.coverUrl,alt:"",referrerpolicy:"no-referrer"}),h("span",{},h("strong",{text:b.title}),h("small",{text:"nalezeno: "+rec.title}))));
+      }
+      if(i%10===0) store.set("kn-tried",[...tried]);
+      await new Promise(r=>setTimeout(r,key?700:1100));
     }
-    prog.textContent=`Hotovo. Zaškrtnuté knihy se doplní, ostatní zůstanou beze změny. Zkontrolujte, že obálky sedí.`;
-    actions.hidden=false; running=false;
+    store.set("kn-tried",[...tried]); finding=false; go.textContent="Hledat obálky";
+    prog.textContent=`Konec. Nově nalezeno ${found}. ${count()} ${note}`;
+    if(S.view==="grid") renderGrid();
   };
-  function build(){
-    const upd=new Map();
-    for(const {b,rec,cb} of R) if(rec&&cb.checked){
-      const n={...b};
-      if(rec.cover) n.coverUrl=rec.cover;
-      if(!n.isbn&&rec.isbn) n.isbn=rec.isbn;
-      if(!n.pages&&rec.pages) n.pages=rec.pages;
-      if(!n.year&&rec.year) n.year=rec.year;
-      if(!n.publisher&&rec.publisher) n.publisher=rec.publisher;
-      if(!n.description&&rec.desc) n.description=rec.desc;
-      upd.set(b.id,n);
-    }
-    return toCSV(S.books.map(b=>upd.get(b.id)||b));
-  }
-  actions.append(
-    h("button",{class:"btn primary",type:"button",onclick:()=>{
-      const blob=new Blob(["﻿"+build()],{type:"text/csv;charset=utf-8"});
-      const a=h("a",{href:URL.createObjectURL(blob),download:"books.csv"}); document.body.append(a); a.click(); a.remove();
-    }},"Stáhnout nový books.csv"),
-    h("button",{class:"btn",type:"button",onclick:async e=>{ try{ await navigator.clipboard.writeText(build()); e.currentTarget.textContent="Zkopírováno"; }catch{ toast("Kopírování se nepovedlo, použijte stažení."); } }},"Zkopírovat CSV"));
-  sheet("Správa",h("h2",{text:"Dohledat obálky a údaje"}),
-    h("p",{class:"note",text:"Pro knihy bez obálky se zkusí najít obálka, ISBN, počet stran, rok a nakladatel v Google Knihách. Na webu se nic nezmění, dokud nový books.csv nenahrajete na GitHub (Add file → Upload files)."}),
-    go,prog,list,actions);
+  const dl=h("button",{class:"btn",type:"button",onclick:()=>{
+    const a=h("a",{href:URL.createObjectURL(new Blob(["\ufeff"+toCSV(S.books)],{type:"text/csv;charset=utf-8"})),download:"books.csv"}); document.body.append(a); a.click(); a.remove();
+  }},"Stáhnout books.csv s obálkami");
+  sheet("Správa",h("h2",{text:"Dohledat obálky"}),
+    h("p",{class:"note",text:"Bez klíče se hledá jen v Open Library, kde českých knih moc není. S bezplatným klíčem Google Books se najde víc. Nalezené obálky se hned uloží v tomto prohlížeči. Aby je viděli i ostatní, stáhněte books.csv a nahrajte ho na GitHub."}),
+    h("div",{class:"inline"},keyIn),h("div",{class:"inline",style:"margin-top:8px"},go,again,dl),prog,list);
 }
 
 /* ================= wiring ================= */
