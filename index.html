@@ -186,9 +186,6 @@ video#cam{width:100%;border-radius:12px;background:#000}
 .decor{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-size:74px;letter-spacing:20px}
 .case-label{position:static;transform:none;display:block;width:100%;border-radius:14px 14px 0 0;font-size:40px;padding:6px 8px;box-shadow:none;overflow:hidden;text-overflow:ellipsis;background:#4dabf7;color:#fff}
 .case[data-c="1"] .case-label{background:#ff8fab}.case[data-c="2"] .case-label{background:#38d9a9;color:#08392c}.case[data-c="3"] .case-label{background:#ffd43b;color:#3a2f00}.case[data-c="4"] .case-label{background:#9775fa}
-.attic{height:240px;position:relative;display:flex;align-items:flex-end}
-.attic i{position:absolute;inset:0;background:#e4d6bf;clip-path:polygon(0 0,100% 0,100% var(--b),0 var(--a))}
-.attic .case-label{position:relative}
 .legend{right:12px}
 .lg{padding:6px 12px}
 .lg.dice{background:var(--coral);color:#fff}
@@ -281,10 +278,10 @@ const CONFIG = { title:"Naše knihovna", csv:"books.csv", sheetUrl:"", rows:8, l
   {id:"R4",name:"Dobrodružství",wall:"P"},
   {id:"S2",name:"Nové příběhy",wall:"P"},
   {id:"S3",name:"Velké romány",wall:"P"},
-  {id:"S4",name:"Příběhy ze světa",wall:"P",slope:true},
-  {id:"S5",name:"Film a umění",wall:"P",slope:true},
-  {id:"S6",name:"Zelený koutek",wall:"P",slope:true},
-  {id:"S7",name:"Koníčky",wall:"P",slope:true,narrow:true}
+  {id:"S4",name:"Příběhy ze světa",wall:"P"},
+  {id:"S5",name:"Film a umění",wall:"P"},
+  {id:"S6",name:"Zelený koutek",wall:"P"},
+  {id:"S7",name:"Koníčky",wall:"P",narrow:true}
 ] };
 const COL=620, NARROW=380;
 const DECOR={"L1|7":"🧸 🚂 🪀 🧩"};
@@ -471,7 +468,6 @@ function spineEl(b,scale){
 function renderWall(){
   wall.replaceChildren(); S.spines=new Map(); S.cases=new Map();
   const cases=buildShelves();
-  const sloped=cases.filter(c=>CONFIG.layout.find(l=>l.id===c.id)?.slope).map(c=>c.id);
   const walls=new Map();
   const wallEl=key=>{
     if(!walls.has(key)){
@@ -488,14 +484,8 @@ function renderWall(){
     const el=h("section",{class:"case","data-c":String(n++%5),"aria-label":c.name});
     el.style.setProperty("--cw",width+"px");
     const sign=h("button",{class:"case-label",type:"button",onclick:()=>zoomToEl(el)},c.name);
-    const slope=lay.slope&&!c.shelves[0].length;
-    if(!slope) el.append(sign);
+    el.append(sign);
     c.shelves.forEach((list,i)=>{
-      if(slope&&i===0){
-        const k=sloped.indexOf(c.id), step=62/sloped.length, bg=h("i");
-        bg.style.setProperty("--a",(k*step)+"%"); bg.style.setProperty("--b",((k+1)*step)+"%");
-        el.append(h("div",{class:"attic"},bg,sign)); return;
-      }
       const books=h("div",{class:"books"});
       const natural=list.reduce((a,b)=>a+spineW(b),0), room=width-20-16-26-list.length*2;
       const scale=natural>room?room/natural:1;
